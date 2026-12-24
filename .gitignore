@@ -27,3 +27,13 @@ raw_assets/
 Thumbs.db
 .idea/
 .vscode/
+
+# Caches, build output and local reports
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+*.partial.docx
+NESR_*

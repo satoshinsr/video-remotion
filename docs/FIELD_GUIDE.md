@@ -44,7 +44,7 @@ Python makes the sound and the timing. TypeScript draws the frames. JSON files i
 
 ### An explainer
 
-`python scripts/build_video.py` runs four steps and stops at the first one that fails.
+`npm run build:video` calls `scripts/build_video.py`. It runs four steps and stops at the first one that fails.
 
 1. **Voice.** `make_voice.py` reads `src/sync/script.json`, records each beat, trims the silence with `trim_silence()` and writes `public/<slug>.wav`.
 2. **Sync.** `sync_timeline.py` transcribes that file. `align()` matches the transcript to the script with `difflib`, so a misheard word doesn't break the rest. A cue close to the end of a silence is moved to the exact point where speech starts. `to_frames()` converts seconds to frames.
@@ -57,7 +57,7 @@ While it draws, a component asks "which frame is this cue on?". `resolveAt()` an
 
 ### A skit
 
-`python scripts/build_skit.py` follows the same path with one recording per line.
+`npm run build:skit` calls `scripts/build_skit.py`, which follows the same path with one recording per line.
 
 1. `validate()` checks `src/sync/skit.json`.
 2. `scan_assets()` lists the clips in `public/skit/`, and `report_bank()` prints which file each expression will use.
@@ -84,16 +84,27 @@ A silent preview needs no models:
 ```powershell
 npm ci
 python scripts/make_placeholders.py
-npx remotion studio
+npm run studio
 ```
 
-There are no automated tests. These are the checks that exist, and they take seconds:
+There are no automated tests. These are the checks that exist:
+
+| Command | What it does | Writes |
+| --- | --- | --- |
+| `npm run typecheck` | `tsc --noEmit` | Nothing |
+| `npm run skit:check` | Checks `src/sync/skit.json` | Nothing |
+| `npm run skit:preview` | Checks the skit, scans the artwork and guesses the timing | `src/sync/skit-timing.json` and `src/sync/skit-assets.json` |
+| `npm run still` | Renders frame 60 of `AgentHijack` | `out/still.png` |
+| `npm run studio` | Opens Remotion Studio on all three compositions | Nothing until you render |
+| `npm run build:video` | The full explainer build. Needs the voice models | `out/<slug>.mp4`, the timing and a copy in `archive/` |
+
+A still doesn't test sound or movement. For that, render two seconds:
 
 ```powershell
-npx tsc --noEmit
-python scripts/build_skit.py --validate-only
 npx remotion render CyberExplainer out/test.mp4 --frames=0-59
 ```
+
+`package.json` is the list to trust if this table and the scripts ever disagree. Use `npm ci`, not `npm install`, so that `package-lock.json` stays as it is.
 
 **A new explainer** needs only a new `src/sync/script.json`. Copy one from `archive/` to start.
 
@@ -112,4 +123,5 @@ Take care with `src/sync/`. It holds the active video, and a build overwrites th
 - Still characters don't lip-sync. They get a small squash on each word.
 - `strip_bg.py` needs `rembg`, which is not in `scripts/requirements.txt`.
 - The original was built and used on Windows 11. This version was checked in a Linux container: a clean install, the type check, one still from each composition and 60 frames of `CyberExplainer`, all with placeholder art and silent audio.
-- Not repeated on this version: Kokoro voice generation, Whisper sync and a full-length render. It has not been re-run on Windows, and macOS is untested.
+- Not repeated on this version: Kokoro voice generation, Whisper sync and a full-length render. macOS is untested.
+- On Windows 11, the type check, `skit:check`, `skit:preview`, `still` and starting the Studio all worked. `build:video` was only run with `--help`, because the voice models are not here.

@@ -21,3 +21,9 @@ Nothing should appear blank. The first node of a scene is visible from its first
 A clean install works and the type check passes. One still from each composition rendered, and so did 60 frames of `CyberExplainer` with the placeholders. That clip was 1080x1920 H.264 with an AAC track. The Python scripts answer `--help`, and the included skit passes its schema check.
 
 Voice generation, Whisper sync and a full-length render were not repeated for this version.
+
+## Checked on Windows 11
+
+24 December 2026: `npm run typecheck` and `npm run skit:check` passed. `npm run skit:preview` wrote the same files that are already committed, `npm run still` rendered a frame, and `npm run studio` served its page. `package-lock.json` has not changed since the first commit.
+
+`npm run build:video` was only run with `--help`, because the voice models are not in the repository.

@@ -23,7 +23,7 @@ You need Node.js and Python 3.10 or newer. This gets you a silent preview withou
 ```powershell
 npm ci
 python scripts/make_placeholders.py
-npx remotion studio
+npm run studio
 ```
 
 `make_placeholders.py` writes silent WAV files the length of the original narration. Remotion will not render a composition whose audio file is missing.
@@ -36,6 +36,17 @@ npx remotion render CyberExplainer out/test.mp4 --frames=0-59
 
 The first render downloads a headless Chrome.
 
+### Check your changes
+
+```powershell
+npm run typecheck
+npm run skit:check
+npm run skit:preview
+npm run still
+```
+
+These check the TypeScript, check `src/sync/skit.json`, write estimated skit timing, and render one frame of `AgentHijack` to `out/still.png`. `skit:preview` overwrites `src/sync/skit-timing.json`. None of them needs a voice model.
+
 ### With a voice
 
 Put `ffmpeg` on `PATH`, install the Python packages, and place the two Kokoro model files at `voice/kokoro-v1.0.onnx` and `voice/voices-v1.0.bin`.
@@ -44,18 +55,20 @@ Put `ffmpeg` on `PATH`, install the Python packages, and place the two Kokoro mo
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r scripts/requirements.txt
-python scripts/build_video.py
+npm run build:video
 ```
 
 The video lands in `out/<slug>.mp4`. For a skit, check the script first and then build it:
 
 ```powershell
-python scripts/build_skit.py --validate-only
-python scripts/build_skit.py --estimate
-python scripts/build_skit.py
+npm run skit:check
+npm run skit:preview
+npm run build:skit
 ```
 
-`--estimate` guesses the timing without a voice, so you can preview the edit. That is the state the included skit is in.
+The npm scripts call whichever `python` is on `PATH`, so activate the venv first. To pass options to a script, put them after `--`, as in `npm run build:video -- --skip-render`.
+
+`skit:preview` guesses the timing without a voice, so you can preview the edit. That is the state the included skit is in.
 
 ## What you need to supply
 
@@ -81,8 +94,8 @@ The characters are `host`, `learner` and `mascot`. The expressions are `neutral`
 **Characters and room:** scan the folder again after any change, then check the result in Remotion Studio.
 
 ```powershell
-python scripts/build_skit.py --estimate
-npx remotion studio
+npm run skit:preview
+npm run studio
 ```
 
 `make_placeholders.py` never overwrites a file that exists, so your artwork is safe if you run it again. [SKIT_ASSETS.md](SKIT_ASSETS.md) has the framing, loop lengths and `ffmpeg` commands.
@@ -111,7 +124,7 @@ The included skits fail the batch build as they are. Their glossary terms are al
 
 `strip_bg.py` needs `rembg`, which isn't in `requirements.txt`. There are no automated tests, only the type check and the script validators.
 
-Built and tested on Windows 11. This version was checked in a Linux container with placeholder art and no voice. macOS is untested.
+Built and tested on Windows 11. This version was checked on Windows 11 and in a Linux container, with placeholder art and no voice. macOS is untested.
 
 ## Licence
 
