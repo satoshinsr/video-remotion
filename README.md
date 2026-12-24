@@ -2,6 +2,8 @@
 
 Write a JSON script and get a short, narrated vertical video about security or AI. Kokoro reads the narration, faster-whisper finds when each word is spoken, and Remotion moves the diagram when the matching phrase comes up.
 
+[How it works](docs/HOW_IT_WORKS.md) · [Build log](docs/BUILD_LOG.md) · [Licence](LICENSE)
+
 ## What it makes
 
 There are three compositions, all 1080x1920 at 30 fps:
@@ -57,9 +59,33 @@ python scripts/build_skit.py
 
 ## What you need to supply
 
-- **Artwork.** The icons and room in `public/` are simple placeholders. Characters are drawn as flat faces until you add clips. [SKIT_ASSETS.md](SKIT_ASSETS.md) lists the files and sizes.
+- **Artwork.** The icons and room in `public/` are simple placeholders, and characters are drawn as flat faces. The next section says how to replace them.
 - **Voice models and music.** Voiceovers and finished videos aren't here either.
 - **Scripts.** The Claude skills that draft them are not included. Comments mention `cyber-explainer-script`, `cyber-video-blueprint` and `character-skit-explainer`. You can write the JSON by hand instead.
+
+## Use your own artwork
+
+| Asset | Where it goes | Format and size |
+| --- | --- | --- |
+| Icons | `public/<name>.png`, using the 12 existing file names | Square PNG with a transparent background. 512x512 like the placeholders, or up to 2048x2048 for a sharper result. |
+| Room | `public/skit/bg-room.jpeg` | Portrait JPEG, PNG or WebP. The placeholder is 1512x2688. |
+| Character stills | `public/skit/<character>/<expression>.png` | 2048x2048 PNG, transparent, full body |
+| Character clips | `public/skit/<character>/<expression>_idle.webm` and `<expression>_talk.webm` | 1080x1920, 30 fps, VP9 WebM with transparency, no sound |
+
+The characters are `host`, `learner` and `mascot`. The expressions are `neutral`, `pointing`, `surprised`, `deadpan` and `blush`. Two files per character, `neutral_idle.webm` and `neutral_talk.webm`, are enough to start with.
+
+**Icons:** overwrite the file and keep its name. To add a new one, put it in `public/` and list it in `src/assets.ts`.
+
+**Room:** if the whiteboard is in a different place, update `stage.board_rect` in `src/sync/skit.json`. It holds the left, top, right and bottom edges of the writing surface, in the image's own pixels. If you change the file's name or type, update `stage.backdrop` too. The scripts in `skits/` each have their own `stage` block.
+
+**Characters and room:** scan the folder again after any change, then check the result in Remotion Studio.
+
+```powershell
+python scripts/build_skit.py --estimate
+npx remotion studio
+```
+
+`make_placeholders.py` never overwrites a file that exists, so your artwork is safe if you run it again. [SKIT_ASSETS.md](SKIT_ASSETS.md) has the framing, loop lengths and `ffmpeg` commands.
 
 ## Project layout
 
