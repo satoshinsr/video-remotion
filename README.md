@@ -2,7 +2,7 @@
 
 Write a JSON script and get a short, narrated vertical video about security or AI. Kokoro reads the narration, faster-whisper finds when each word is spoken, and Remotion moves the diagram when the matching phrase comes up.
 
-[How it works](docs/HOW_IT_WORKS.md) · [Build log](docs/BUILD_LOG.md) · [Licence](LICENSE)
+[How it works](docs/HOW_IT_WORKS.md) · [Field guide](docs/FIELD_GUIDE.md) · [Build log](docs/BUILD_LOG.md) · [Licence](LICENSE)
 
 ## What it makes
 
