@@ -1,0 +1,29 @@
+# Dependencies and renders
+node_modules/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Voice models, voiceovers and music. The short sound effects are tracked.
+voice/*.onnx
+voice/*.bin
+public/*.wav
+public/bgm.mp3
+public/skit/audio/
+
+# Unprocessed artwork
+raw_assets/
+
+# Secrets, logs, OS and editor files
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

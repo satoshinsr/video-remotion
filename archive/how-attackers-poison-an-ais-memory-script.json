@@ -1,0 +1,933 @@
+{
+ "_comment": "Written by cyber-explainer-script. Cues are exact narration phrases; scene drives the CyberExplainer composition.",
+ "title": "How Attackers Poison an AI's Memory",
+ "slug": "how-attackers-poison-an-ais-memory",
+ "composition": "CyberExplainer",
+ "beats": [
+  {
+   "label": "Poisoned memory",
+   "narration": "Your company's AI assistant answers from its own memory. Reports, wikis, reviews. Now imagine someone slipped one fake page into that memory. Every answer could quietly change.",
+   "visual": "Agent node surrounded by document chips; one red page drops in; the agent turns red.",
+   "cues": {
+    "memory": "its own memory",
+    "slipped": "slipped one",
+    "change": "quietly change"
+   },
+   "scene": {
+    "boxes": [
+     {
+      "x": 495,
+      "y": 1110,
+      "w": 800,
+      "h": 560,
+      "label": "AI MEMORY",
+      "at": "memory"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "ai",
+      "x": 495,
+      "y": 560,
+      "img": "agent",
+      "label": "AI ASSISTANT",
+      "labelPos": "right",
+      "at": -1,
+      "w": 210,
+      "h": 190,
+      "turn": {
+       "at": "change",
+       "role": "attack",
+       "label": "CORRUPTED"
+      }
+     },
+     {
+      "id": "bad",
+      "x": 700,
+      "y": 1220,
+      "icon": "page",
+      "role": "attack",
+      "label": "FAKE PAGE",
+      "at": "slipped",
+      "pulse": true,
+      "w": 170,
+      "h": 150
+     }
+    ],
+    "arrows": [
+     {
+      "from": "bad",
+      "to": "ai",
+      "role": "attack",
+      "style": "pulse",
+      "at": "change"
+     }
+    ],
+    "chips": [
+     {
+      "text": "REPORTS",
+      "x": 290,
+      "y": 1000,
+      "role": "paper",
+      "at": "memory"
+     },
+     {
+      "text": "WIKIS",
+      "x": 290,
+      "y": 1120,
+      "role": "paper",
+      "at": "memory"
+     },
+     {
+      "text": "REVIEWS",
+      "x": 290,
+      "y": 1240,
+      "role": "paper",
+      "at": "memory"
+     }
+    ]
+   }
+  },
+  {
+   "label": "How AI looks things up",
+   "narration": "Most business AI uses a trick called retrieval. You ask a question, it searches a library of documents, grabs the closest matches, and writes an answer from them.",
+   "visual": "Question → library → AI → answer, with packets travelling down the chain.",
+   "cues": {
+    "ask": "You ask",
+    "searches": "it searches",
+    "grabs": "grabs the",
+    "writes": "writes an answer"
+   },
+   "scene": {
+    "nodes": [
+     {
+      "id": "q",
+      "x": 495,
+      "y": 470,
+      "icon": "chat",
+      "role": "paper",
+      "label": "QUESTION",
+      "labelPos": "right",
+      "at": "ask",
+      "w": 160,
+      "h": 140
+     },
+     {
+      "id": "lib",
+      "x": 495,
+      "y": 790,
+      "img": "browserScan",
+      "label": "DOCUMENT LIBRARY",
+      "labelPos": "right",
+      "at": "searches",
+      "w": 190,
+      "h": 170
+     },
+     {
+      "id": "ai",
+      "x": 495,
+      "y": 1120,
+      "img": "agent",
+      "label": "AI",
+      "labelPos": "right",
+      "at": "grabs",
+      "w": 190,
+      "h": 170
+     }
+    ],
+    "arrows": [
+     {
+      "from": "q",
+      "to": "lib",
+      "at": "searches",
+      "packet": {
+       "label": "SEARCH",
+       "role": "data"
+      }
+     },
+     {
+      "from": "lib",
+      "to": "ai",
+      "at": "grabs",
+      "packet": {
+       "label": "TOP MATCHES",
+       "role": "data",
+       "at": "grabs"
+      }
+     }
+    ],
+    "chips": [
+     {
+      "text": "ANSWER",
+      "x": 495,
+      "y": 1380,
+      "role": "safe",
+      "at": "writes",
+      "filled": true
+     }
+    ]
+   }
+  },
+  {
+   "label": "Just add a document",
+   "narration": "The attacker doesn't hack the AI. They just add a document. A product review, a wiki edit, a shared file. It looks completely normal.",
+   "visual": "Attacker drops a review / wiki edit / shared file into the library; the doc looks normal (cyan).",
+   "cues": {
+    "hack": "doesn't hack",
+    "add": "add a document",
+    "review": "A product review",
+    "normal": "completely normal"
+   },
+   "scene": {
+    "tone": "attack",
+    "nodes": [
+     {
+      "id": "atk",
+      "x": 495,
+      "y": 480,
+      "img": "attacker",
+      "role": "attack",
+      "label": "ATTACKER",
+      "labelPos": "right",
+      "at": -1,
+      "w": 180,
+      "h": 160
+     },
+     {
+      "id": "lib",
+      "x": 495,
+      "y": 1200,
+      "img": "browserScan",
+      "label": "LIBRARY",
+      "labelPos": "right",
+      "at": -1,
+      "w": 190,
+      "h": 170
+     }
+    ],
+    "arrows": [
+     {
+      "from": "atk",
+      "to": "lib",
+      "role": "attack",
+      "style": "dashed",
+      "at": "add",
+      "bend": -60,
+      "packet": {
+       "label": "NEW DOC",
+       "role": "paper",
+       "at": "add"
+      }
+     }
+    ],
+    "chips": [
+     {
+      "text": "PRODUCT REVIEW",
+      "x": 495,
+      "y": 760,
+      "role": "paper",
+      "at": "review"
+     },
+     {
+      "text": "WIKI EDIT",
+      "x": 290,
+      "y": 880,
+      "role": "paper",
+      "at": 0.5
+     },
+     {
+      "text": "SHARED FILE",
+      "x": 700,
+      "y": 880,
+      "role": "paper",
+      "at": 0.6
+     },
+     {
+      "text": "LOOKS NORMAL ✓",
+      "x": 495,
+      "y": 1430,
+      "role": "safe",
+      "at": "normal"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Written to be found",
+   "narration": "But it's written to match the exact questions people will ask, so the search pulls it to the top every time.",
+   "visual": "Search results terminal: the poisoned page lands at rank one above the real documents.",
+   "cues": {
+    "match": "to match",
+    "top": "to the top"
+   },
+   "scene": {
+    "tone": "attack",
+    "nodes": [
+     {
+      "id": "q",
+      "x": 495,
+      "y": 500,
+      "icon": "chat",
+      "role": "paper",
+      "label": "\"REFUND POLICY?\"",
+      "labelPos": "right",
+      "at": -1,
+      "w": 160,
+      "h": 140
+     }
+    ],
+    "terminal": {
+     "title": "search results",
+     "y": 1000,
+     "at": "match",
+     "role": "attack",
+     "lines": [
+      {
+       "text": "#1 poisoned_page.txt",
+       "at": "top"
+      },
+      {
+       "text": "#2 real_policy.pdf"
+      },
+      {
+       "text": "#3 real_faq.md"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "Five texts is enough",
+   "narration": "How little does it take? In one research study, five planted texts per question, hidden among millions of documents, steered the answer about ninety percent of the time.",
+   "visual": "Chip 5 planted texts vs millions of docs; big red stat ~90% steered. Source: PoisonedRAG, USENIX Security 2025.",
+   "cues": {
+    "study": "research study",
+    "planted": "planted texts",
+    "hidden": "hidden among",
+    "steered": "steered the answer"
+   },
+   "scene": {
+    "tone": "data",
+    "chips": [
+     {
+      "text": "PoisonedRAG · USENIX SEC 2025",
+      "x": 495,
+      "y": 470,
+      "role": "neutral",
+      "at": "study",
+      "size": 38
+     },
+     {
+      "text": "5 PLANTED TEXTS",
+      "x": 495,
+      "y": 680,
+      "role": "attack",
+      "at": "planted",
+      "size": 52
+     },
+     {
+      "text": "vs",
+      "x": 495,
+      "y": 800,
+      "role": "neutral",
+      "at": "hidden"
+     },
+     {
+      "text": "MILLIONS OF DOCS",
+      "x": 495,
+      "y": 920,
+      "role": "paper",
+      "at": "hidden",
+      "size": 52
+     },
+     {
+      "text": "~90% ANSWERS STEERED",
+      "x": 495,
+      "y": 1200,
+      "role": "attack",
+      "at": "steered",
+      "size": 58,
+      "filled": true
+     }
+    ]
+   }
+  },
+  {
+   "label": "Firewalls see nothing",
+   "narration": "Your firewall won't catch this. There's no virus, no strange connection, no break-in. Just text, sitting where it's allowed to be.",
+   "visual": "Page passes through the firewall shield, which stays green 'all clear'; no alert.",
+   "cues": {
+    "firewall": "Your firewall",
+    "virus": "no virus",
+    "text": "Just text"
+   },
+   "scene": {
+    "tone": "attack",
+    "nodes": [
+     {
+      "id": "page",
+      "x": 495,
+      "y": 480,
+      "icon": "page",
+      "role": "paper",
+      "label": "POISONED TEXT",
+      "labelPos": "right",
+      "at": -1,
+      "w": 160,
+      "h": 140
+     },
+     {
+      "id": "fw",
+      "x": 495,
+      "y": 820,
+      "img": "shieldLock",
+      "label": "FIREWALL",
+      "labelPos": "right",
+      "at": "firewall",
+      "w": 190,
+      "h": 170
+     },
+     {
+      "id": "lib",
+      "x": 495,
+      "y": 1160,
+      "img": "browserScan",
+      "label": "LIBRARY",
+      "labelPos": "right",
+      "at": -1,
+      "w": 180,
+      "h": 160
+     }
+    ],
+    "arrows": [
+     {
+      "from": "page",
+      "to": "fw",
+      "at": "virus",
+      "packet": {
+       "label": "TEXT",
+       "role": "data",
+       "at": "text"
+      }
+     },
+     {
+      "from": "fw",
+      "to": "lib",
+      "at": "text",
+      "role": "attack"
+     }
+    ],
+    "chips": [
+     {
+      "text": "NO VIRUS",
+      "x": 250,
+      "y": 1420,
+      "role": "neutral",
+      "at": "virus",
+      "size": 38
+     },
+     {
+      "text": "NO ALERT",
+      "x": 700,
+      "y": 1420,
+      "role": "neutral",
+      "at": "text",
+      "size": 38
+     }
+    ]
+   }
+  },
+  {
+   "label": "Hidden bias",
+   "narration": "Some poison is subtle. It nudges every answer about one product, one company, or one person in the same direction. Nobody notices a slight tilt.",
+   "visual": "AI node; three answers all tilt toward the same brand; amber chips.",
+   "cues": {
+    "subtle": "is subtle",
+    "nudges": "It nudges",
+    "tilt": "slight tilt"
+   },
+   "scene": {
+    "tone": "data",
+    "nodes": [
+     {
+      "id": "ai",
+      "x": 495,
+      "y": 540,
+      "img": "agent",
+      "label": "AI",
+      "labelPos": "right",
+      "at": -1,
+      "w": 190,
+      "h": 170,
+      "turn": {
+       "at": "nudges",
+       "role": "data"
+      }
+     }
+    ],
+    "chips": [
+     {
+      "text": "ANSWER 1 → BRAND X",
+      "x": 495,
+      "y": 850,
+      "role": "data",
+      "at": "nudges"
+     },
+     {
+      "text": "ANSWER 2 → BRAND X",
+      "x": 495,
+      "y": 980,
+      "role": "data",
+      "at": 0.55
+     },
+     {
+      "text": "ANSWER 3 → BRAND X",
+      "x": 495,
+      "y": 1110,
+      "role": "data",
+      "at": 0.65
+     },
+     {
+      "text": "NOBODY NOTICES",
+      "x": 495,
+      "y": 1330,
+      "role": "neutral",
+      "at": "tilt"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Hidden backdoor",
+   "narration": "Other poison is a backdoor. The AI behaves normally until it sees a secret trigger word. Then it follows the attacker's script.",
+   "visual": "AI node stays cyan; a trigger-word chip lights up; the AI turns red and sends data to the attacker.",
+   "cues": {
+    "backdoor": "a backdoor",
+    "normally": "behaves normally",
+    "trigger": "secret trigger",
+    "script": "attacker's script"
+   },
+   "scene": {
+    "tone": "attack",
+    "nodes": [
+     {
+      "id": "ai",
+      "x": 495,
+      "y": 620,
+      "img": "agent",
+      "label": "AI",
+      "labelPos": "right",
+      "at": -1,
+      "w": 210,
+      "h": 190,
+      "turn": {
+       "at": "trigger",
+       "role": "attack",
+       "label": "BACKDOOR OPEN"
+      }
+     },
+     {
+      "id": "atk",
+      "x": 495,
+      "y": 1200,
+      "img": "attacker",
+      "role": "attack",
+      "label": "ATTACKER",
+      "labelPos": "right",
+      "at": "script",
+      "w": 180,
+      "h": 160
+     }
+    ],
+    "arrows": [
+     {
+      "from": "ai",
+      "to": "atk",
+      "role": "attack",
+      "at": "script",
+      "packet": {
+       "label": "DATA",
+       "role": "data",
+       "at": "script"
+      }
+     }
+    ],
+    "chips": [
+     {
+      "text": "NORMAL ✓",
+      "x": 250,
+      "y": 900,
+      "role": "safe",
+      "at": "normally",
+      "strike": "trigger"
+     },
+     {
+      "text": "TRIGGER WORD",
+      "x": 700,
+      "y": 420,
+      "role": "data",
+      "at": "trigger",
+      "filled": true
+     }
+    ]
+   }
+  },
+  {
+   "label": "Poisoned training data",
+   "narration": "This also works deeper, in training data. Anthropic, the UK AI Security Institute and the Alan Turing Institute found that about two hundred fifty poisoned documents could plant a backdoor in models of every size they tested.",
+   "visual": "Amber 250 DOCS chip; four model nodes of growing size (600M to 13B) all turn red.",
+   "cues": {
+    "deeper": "works deeper",
+    "found": "found that",
+    "docs": "poisoned documents",
+    "size": "every size"
+   },
+   "scene": {
+    "tone": "attack",
+    "chips": [
+     {
+      "text": "TRAINING DATA",
+      "x": 495,
+      "y": 450,
+      "role": "paper",
+      "at": "deeper"
+     },
+     {
+      "text": "~250 POISONED DOCS",
+      "x": 495,
+      "y": 620,
+      "role": "data",
+      "at": "docs",
+      "size": 52,
+      "filled": true
+     },
+     {
+      "text": "ANTHROPIC · UK AISI · TURING, 2025",
+      "x": 495,
+      "y": 1400,
+      "role": "neutral",
+      "at": "found",
+      "size": 34
+     }
+    ],
+    "nodes": [
+     {
+      "id": "m1",
+      "x": 170,
+      "y": 1050,
+      "img": "agent",
+      "label": "600M",
+      "w": 110,
+      "h": 100,
+      "at": -1,
+      "turn": {
+       "at": "size",
+       "role": "attack"
+      }
+     },
+     {
+      "id": "m2",
+      "x": 360,
+      "y": 1050,
+      "img": "agent",
+      "label": "2B",
+      "w": 140,
+      "h": 130,
+      "at": -1,
+      "turn": {
+       "at": "size",
+       "role": "attack"
+      }
+     },
+     {
+      "id": "m3",
+      "x": 575,
+      "y": 1050,
+      "img": "agent",
+      "label": "7B",
+      "w": 170,
+      "h": 160,
+      "at": -1,
+      "turn": {
+       "at": "size",
+       "role": "attack"
+      }
+     },
+     {
+      "id": "m4",
+      "x": 800,
+      "y": 1050,
+      "img": "agent",
+      "label": "13B",
+      "w": 190,
+      "h": 180,
+      "at": -1,
+      "turn": {
+       "at": "size",
+       "role": "attack"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "label": "Count, not percentage",
+   "narration": "That was a tiny sliver of the training data. What mattered was the count of poisoned documents, not their share. In that test, the backdoor only produced gibberish, but the warning stands.",
+   "visual": "Chips: 0.00016% of tokens, COUNT > SHARE, caveat chip: test backdoor = gibberish.",
+   "cues": {
+    "sliver": "tiny sliver",
+    "count": "the count",
+    "gibberish": "only produced"
+   },
+   "scene": {
+    "tone": "data",
+    "chips": [
+     {
+      "text": "≈0.00016% OF TOKENS",
+      "x": 495,
+      "y": 560,
+      "role": "data",
+      "at": "sliver",
+      "size": 52
+     },
+     {
+      "text": "COUNT  >  SHARE",
+      "x": 495,
+      "y": 820,
+      "role": "attack",
+      "at": "count",
+      "size": 64,
+      "filled": true
+     },
+     {
+      "text": "TEST EFFECT: GIBBERISH",
+      "x": 495,
+      "y": 1120,
+      "role": "neutral",
+      "at": "gibberish"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Defend the library",
+   "narration": "So defend the library, not just the network. Control who can add or edit documents, and track where every source came from.",
+   "visual": "Library node wrapped in a shield box; passkey node gates edits; source tags on docs.",
+   "cues": {
+    "library": "defend the library",
+    "control": "Control who",
+    "track": "track where"
+   },
+   "scene": {
+    "boxes": [
+     {
+      "x": 495,
+      "y": 900,
+      "w": 800,
+      "h": 900,
+      "label": "PROTECTED LIBRARY",
+      "at": "library"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "key",
+      "x": 495,
+      "y": 600,
+      "img": "passkeyBio",
+      "label": "WHO CAN EDIT?",
+      "labelPos": "right",
+      "at": "control",
+      "w": 180,
+      "h": 160
+     },
+     {
+      "id": "lib",
+      "x": 495,
+      "y": 1000,
+      "img": "browserScan",
+      "label": "LIBRARY",
+      "labelPos": "right",
+      "at": -1,
+      "w": 190,
+      "h": 170
+     }
+    ],
+    "arrows": [
+     {
+      "from": "key",
+      "to": "lib",
+      "at": "control"
+     }
+    ],
+    "chips": [
+     {
+      "text": "SOURCE: VERIFIED",
+      "x": 495,
+      "y": 1250,
+      "role": "safe",
+      "at": "track"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Watch the answers",
+   "narration": "Test the AI with questions on your most sensitive topics, and watch for answers that suddenly change. Show sources, so people can check them.",
+   "visual": "Scanner eye watches the AI; terminal shows a test question, an answer and its cited source.",
+   "cues": {
+    "test": "Test the AI",
+    "watch": "watch for",
+    "sources": "Show sources"
+   },
+   "scene": {
+    "nodes": [
+     {
+      "id": "eye",
+      "x": 290,
+      "y": 540,
+      "img": "scannerEye",
+      "label": "MONITOR",
+      "at": "watch",
+      "w": 170,
+      "h": 150
+     },
+     {
+      "id": "ai",
+      "x": 700,
+      "y": 540,
+      "img": "agent",
+      "label": "AI",
+      "at": -1,
+      "w": 170,
+      "h": 150
+     }
+    ],
+    "arrows": [
+     {
+      "from": "eye",
+      "to": "ai",
+      "style": "dashed",
+      "at": "watch"
+     }
+    ],
+    "terminal": {
+     "title": "answer check",
+     "y": 1100,
+     "role": "safe",
+     "at": "test",
+     "lines": [
+      {
+       "text": "Q: refund policy?",
+       "at": "test"
+      },
+      {
+       "text": "A: changed since May!",
+       "at": "watch"
+      },
+      {
+       "text": "source: wiki/edit-42",
+       "at": "sources"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "Treat it like an inbox",
+   "narration": "Treat your AI's knowledge base like an email inbox. Anything from outside could be a trap.",
+   "visual": "Email node feeds the library; one phishing page arrives red from outside.",
+   "cues": {
+    "treat": "Treat your",
+    "outside": "Anything from outside"
+   },
+   "scene": {
+    "nodes": [
+     {
+      "id": "mail",
+      "x": 495,
+      "y": 560,
+      "img": "emailOtp",
+      "label": "INBOX RULES",
+      "labelPos": "right",
+      "at": "treat",
+      "w": 190,
+      "h": 170
+     },
+     {
+      "id": "trap",
+      "x": 495,
+      "y": 1060,
+      "img": "phishingLogin",
+      "role": "attack",
+      "label": "OUTSIDE = SUSPECT",
+      "labelPos": "below",
+      "at": "outside",
+      "pulse": true,
+      "w": 190,
+      "h": 170
+     }
+    ],
+    "arrows": [
+     {
+      "from": "trap",
+      "to": "mail",
+      "role": "attack",
+      "style": "dashed",
+      "at": "outside"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Who edits your AI?",
+   "narration": "So, who can edit the documents your AI trusts? If you're not sure, that's your first job. Tell me below what you'd check first.",
+   "visual": "Library node with a blinking question chip; comment prompt.",
+   "cues": {
+    "who": "who can edit",
+    "sure": "not sure",
+    "below": "Tell me below"
+   },
+   "scene": {
+    "tone": "data",
+    "nodes": [
+     {
+      "id": "lib",
+      "x": 495,
+      "y": 620,
+      "img": "browserScan",
+      "label": "YOUR AI'S LIBRARY",
+      "at": -1,
+      "w": 220,
+      "h": 200,
+      "pulse": true
+     }
+    ],
+    "chips": [
+     {
+      "text": "WHO CAN EDIT IT?",
+      "x": 495,
+      "y": 960,
+      "role": "data",
+      "at": "who",
+      "filled": true
+     },
+     {
+      "text": "FIRST JOB",
+      "x": 495,
+      "y": 1100,
+      "role": "safe",
+      "at": "sure"
+     },
+     {
+      "text": "TELL ME BELOW ↓",
+      "x": 495,
+      "y": 1300,
+      "role": "paper",
+      "at": "below"
+     }
+    ]
+   }
+  }
+ ]
+}

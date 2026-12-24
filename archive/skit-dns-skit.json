@@ -1,0 +1,435 @@
+{
+  "title": "DNS: Why the Bank Link Looked Right",
+  "slug": "dns",
+  "premise": "Milo tapped a bank link in a text and landed on a fake login. Ada explains DNS and lookalike domains with the real text-message scam.",
+  "target_seconds": 55,
+  "depth": "plain",
+  "composition": "CharacterSkit",
+  "cast": {
+    "host": {
+      "name": "Ada",
+      "role": "safe",
+      "shape": "person",
+      "voice_id": "af_heart",
+      "speed": 1.05
+    },
+    "learner": {
+      "name": "Milo",
+      "role": "data",
+      "shape": "person",
+      "voice_id": "am_puck",
+      "speed": 1.08,
+      "clips": {
+        "neutral": "confused",
+        "surprised": "confused",
+        "deadpan": "confused",
+        "pointing": "thumbs-up",
+        "blush": "thumbs-up"
+      }
+    }
+  },
+  "stage": {
+    "backdrop": "skit/bg-room.jpeg",
+    "board_rect": [
+      370,
+      1065,
+      1130,
+      1640
+    ]
+  },
+  "glossary": {
+    "new": [
+      {
+        "term": "DNS",
+        "short_def": "the internet's phone book: names to addresses"
+      },
+      {
+        "term": "lookalike domain",
+        "short_def": "web address one letter off a real one"
+      }
+    ],
+    "reused": []
+  },
+  "board": {
+    "title": "DNS",
+    "nodes": [
+      {
+        "id": "you",
+        "label": "YOU",
+        "icon": "agent",
+        "x": 0.15,
+        "y": 0.2,
+        "role": "safe"
+      },
+      {
+        "id": "dns",
+        "label": "DNS",
+        "icon": "cloudServer",
+        "x": 0.5,
+        "y": 0.2,
+        "role": "neutral"
+      },
+      {
+        "id": "bank",
+        "label": "BANK",
+        "icon": "bankVault",
+        "x": 0.85,
+        "y": 0.2,
+        "role": "data"
+      },
+      {
+        "id": "link",
+        "label": "TEXT LINK",
+        "icon": "emailOtp",
+        "x": 0.15,
+        "y": 0.8,
+        "role": "neutral"
+      },
+      {
+        "id": "fake",
+        "label": "FAKE",
+        "icon": "phishingLogin",
+        "x": 0.5,
+        "y": 0.8,
+        "role": "attack"
+      },
+      {
+        "id": "attacker",
+        "label": "ATTACKER",
+        "icon": "attacker",
+        "x": 0.85,
+        "y": 0.8,
+        "role": "attack"
+      }
+    ],
+    "arrows": [
+      {
+        "id": "you_dns",
+        "from": "you",
+        "to": "dns",
+        "label": "name?",
+        "role": "safe"
+      },
+      {
+        "id": "dns_bank",
+        "from": "dns",
+        "to": "bank",
+        "label": "address",
+        "role": "safe"
+      },
+      {
+        "id": "link_fake",
+        "from": "link",
+        "to": "fake",
+        "label": "tap",
+        "role": "attack"
+      },
+      {
+        "id": "atk_fake",
+        "from": "attacker",
+        "to": "fake",
+        "label": "owns it",
+        "role": "attack"
+      }
+    ],
+    "legend": [
+      {
+        "id": "lg_dns",
+        "left": "dns",
+        "right": "names to addresses",
+        "role": "neutral"
+      },
+      {
+        "id": "lg_look",
+        "left": "lookalike",
+        "right": "one letter off",
+        "role": "attack"
+      },
+      {
+        "id": "lg_text",
+        "left": "text link",
+        "right": "stranger's directions",
+        "role": "attack"
+      },
+      {
+        "id": "lg_book",
+        "left": "bookmark",
+        "right": "the name you chose",
+        "role": "safe"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "The text said my bank's name. I tapped it. How was that not my bank?",
+      "pause_after_ms": 250,
+      "camera": "wide_board",
+      "expression": "surprised",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "link",
+          "at": 0.0
+        },
+        {
+          "type": "reveal",
+          "target": "fake",
+          "at": "tapped"
+        }
+      ],
+      "caption_emphasis": [
+        "not"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Because it wasn't your bank's name. It just looked like it.",
+      "pause_after_ms": 300,
+      "camera": "host_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "looked"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "It literally said the bank. I read it.",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "read"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "When you type a name, DNS, the internet's phone book, looks up which server owns it.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "you",
+          "at": 0.02
+        },
+        {
+          "type": "reveal",
+          "target": "dns",
+          "at": "DNS"
+        },
+        {
+          "type": "arrow",
+          "target": "you_dns",
+          "at": "looks"
+        },
+        {
+          "type": "reveal",
+          "target": "bank",
+          "at": "server"
+        },
+        {
+          "type": "arrow",
+          "target": "dns_bank",
+          "at": "owns"
+        }
+      ],
+      "caption_emphasis": [
+        "DNS"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "So the phone book lied to me?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "lied"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "No. It was perfectly honest about the wrong name.",
+      "pause_after_ms": 600,
+      "camera": "reaction",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "wrong"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "That link was a lookalike domain. One letter swapped, a zero where the O should be.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "attacker",
+          "at": "lookalike"
+        },
+        {
+          "type": "arrow",
+          "target": "atk_fake",
+          "at": "domain"
+        },
+        {
+          "type": "arrow",
+          "target": "link_fake",
+          "at": "swapped"
+        },
+        {
+          "type": "highlight",
+          "target": "fake",
+          "at": "zero"
+        }
+      ],
+      "caption_emphasis": [
+        "one",
+        "letter"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Who even checks every letter of a link?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "every"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Nobody. That's why scammers buy them by the dozen.",
+      "pause_after_ms": 300,
+      "camera": "host_close",
+      "expression": "neutral",
+      "board_action": null,
+      "caption_emphasis": [
+        "dozen"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "By the dozen? Like eggs?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "eggs"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Cheaper than eggs, honestly.",
+      "pause_after_ms": 600,
+      "camera": "reaction",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "Cheaper"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Okay. So how do I not fall for it?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "how"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Don't let the message pick the address. Use your bookmark, or type the name yourself.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "lg_dns",
+          "at": 0.02
+        },
+        {
+          "type": "reveal",
+          "target": "lg_look",
+          "at": "message"
+        },
+        {
+          "type": "strike",
+          "target": "link",
+          "at": "address"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_text",
+          "at": "bookmark"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_book",
+          "at": "yourself"
+        },
+        {
+          "type": "highlight",
+          "target": "bank",
+          "at": "type"
+        }
+      ],
+      "caption_emphasis": [
+        "bookmark"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "So a link in a text is basically a stranger giving directions.",
+      "pause_after_ms": 300,
+      "camera": "learner_close",
+      "expression": "blush",
+      "board_action": null,
+      "caption_emphasis": [
+        "stranger"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Exactly. Habit for today: open your bank from a bookmark, never from a text.",
+      "pause_after_ms": 0,
+      "camera": "host_close",
+      "expression": "pointing",
+      "board_action": null,
+      "caption_emphasis": [
+        "bookmark",
+        "never"
+      ]
+    }
+  ]
+}

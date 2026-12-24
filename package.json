@@ -1,0 +1,31 @@
+{
+  "name": "video-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Script-driven vertical explainer videos built with Remotion, Kokoro and faster-whisper.",
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "still": "remotion still AgentHijack out/still.png --frame=60",
+    "typecheck": "tsc --noEmit",
+    "build:video": "python scripts/build_video.py",
+    "sync": "python scripts/sync_timeline.py",
+    "voice": "python voice/make_voice.py",
+    "build:video:keep-voice": "python scripts/build_video.py --skip-voice",
+    "build:skit": "python scripts/build_skit.py",
+    "skit:check": "python scripts/build_skit.py --validate-only",
+    "skit:preview": "python scripts/build_skit.py --estimate"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.3"
+  }
+}

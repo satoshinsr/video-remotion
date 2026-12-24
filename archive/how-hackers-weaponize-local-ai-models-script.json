@@ -1,0 +1,1115 @@
+{
+ "_comment": "Written by cyber-explainer-script. Cues are exact narration phrases; scene drives the CyberExplainer composition.",
+ "title": "How Hackers Weaponize Local AI Models",
+ "slug": "how-hackers-weaponize-local-ai-models",
+ "composition": "CyberExplainer",
+ "beats": [
+  {
+   "label": "Two ways to run AI",
+   "narration": "Companies run AI in two ways. Rent it from a cloud provider, or download a model and run it on their own machines. And attackers have learned to abuse both.",
+   "visual": "Cloud node left, local model node right; attacker appears below with red dashed arrows to both.",
+   "cues": {
+    "rent": "Rent it",
+    "download": "or download",
+    "abuse": "learned to abuse"
+   },
+   "scene": {
+    "tone": "safe",
+    "nodes": [
+     {
+      "id": "cloud",
+      "x": 290,
+      "y": 620,
+      "img": "cloudServer",
+      "label": "CLOUD AI",
+      "at": "rent",
+      "w": 220,
+      "h": 200
+     },
+     {
+      "id": "local",
+      "x": 700,
+      "y": 620,
+      "img": "agent",
+      "label": "LOCAL MODEL",
+      "at": "download",
+      "w": 220,
+      "h": 200
+     },
+     {
+      "id": "atk",
+      "x": 495,
+      "y": 1180,
+      "img": "attacker",
+      "role": "attack",
+      "label": "ATTACKER",
+      "at": "abuse",
+      "w": 220,
+      "h": 200,
+      "pulse": true
+     }
+    ],
+    "arrows": [
+     {
+      "from": "atk",
+      "to": "cloud",
+      "style": "dashed",
+      "bend": -40
+     },
+     {
+      "from": "atk",
+      "to": "local",
+      "style": "dashed",
+      "bend": 40
+     }
+    ]
+   }
+  },
+  {
+   "label": "The locked van",
+   "narration": "Think of cloud AI as a locked company van. Someone else maintains it, fits the safety systems, and watches how it's driven.",
+   "visual": "Provider box around a cloud node feeding a shield (filters) and an eye (monitoring).",
+   "cues": {
+    "van": "locked company van",
+    "safety": "the safety systems",
+    "watches": "and watches"
+   },
+   "scene": {
+    "boxes": [
+     {
+      "x": 495,
+      "y": 860,
+      "w": 800,
+      "h": 860,
+      "label": "PROVIDER-MANAGED",
+      "at": "van"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "cloud",
+      "x": 495,
+      "y": 620,
+      "img": "cloudServer",
+      "label": "CLOUD MODEL",
+      "w": 230,
+      "h": 210,
+      "at": -1
+     },
+     {
+      "id": "shield",
+      "x": 290,
+      "y": 1050,
+      "img": "shieldLock",
+      "label": "SAFETY FILTERS",
+      "at": "safety"
+     },
+     {
+      "id": "eye",
+      "x": 700,
+      "y": 1050,
+      "img": "scannerEye",
+      "label": "MONITORING",
+      "at": "watches"
+     }
+    ],
+    "arrows": [
+     {
+      "from": "cloud",
+      "to": "shield"
+     },
+     {
+      "from": "cloud",
+      "to": "eye"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Your own engine",
+   "narration": "A local open-weight model is different. It's like building your own engine in your garage. Powerful, private, and completely yours. But it comes with no armour unless you build it.",
+   "visual": "Dashed 'your garage' box; local model node with PRIVATE / FULL CONTROL chips; a grey shield gets crossed out: no armour.",
+   "cues": {
+    "engine": "your own engine",
+    "yours": "completely yours",
+    "armour": "no armour"
+   },
+   "scene": {
+    "boxes": [
+     {
+      "x": 495,
+      "y": 830,
+      "w": 800,
+      "h": 900,
+      "label": "YOUR GARAGE",
+      "dashed": true,
+      "at": "engine"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "local",
+      "x": 495,
+      "y": 600,
+      "img": "agent",
+      "label": "OPEN-WEIGHT MODEL",
+      "w": 240,
+      "h": 220,
+      "at": -1,
+      "pulse": true
+     },
+     {
+      "id": "armour",
+      "x": 495,
+      "y": 1130,
+      "icon": "shield",
+      "role": "neutral",
+      "dashed": true,
+      "label": "NO ARMOUR",
+      "at": "armour",
+      "cross": "armour"
+     }
+    ],
+    "chips": [
+     {
+      "text": "PRIVATE",
+      "x": 290,
+      "y": 880,
+      "at": "yours"
+     },
+     {
+      "text": "FULL CONTROL",
+      "x": 690,
+      "y": 880,
+      "at": "yours"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Data stays home",
+   "narration": "The upside is real. Your data never leaves the building. No outside provider sees your prompts, your code, or your customer records.",
+   "visual": "Local model inside a box; link to an outside cloud is cut; prompt, code and records chips stay inside.",
+   "cues": {
+    "upside": "The upside",
+    "never": "never leaves",
+    "prompts": "sees your prompts"
+   },
+   "scene": {
+    "boxes": [
+     {
+      "x": 380,
+      "y": 930,
+      "w": 580,
+      "h": 900,
+      "label": "INSIDE YOUR WALLS",
+      "at": -1
+     }
+    ],
+    "nodes": [
+     {
+      "id": "local",
+      "x": 380,
+      "y": 700,
+      "img": "agent",
+      "label": "LOCAL MODEL",
+      "w": 220,
+      "h": 200,
+      "at": -1
+     },
+     {
+      "id": "cloud",
+      "x": 790,
+      "y": 560,
+      "img": "cloudServer",
+      "role": "neutral",
+      "label": "OUTSIDE",
+      "w": 170,
+      "h": 150,
+      "at": "upside",
+      "dim": "never"
+     }
+    ],
+    "arrows": [
+     {
+      "from": "local",
+      "to": "cloud",
+      "role": "data",
+      "style": "dashed",
+      "at": "upside",
+      "cut": "never"
+     }
+    ],
+    "chips": [
+     {
+      "text": "PROMPTS",
+      "x": 380,
+      "y": 1000,
+      "role": "data",
+      "at": "prompts"
+     },
+     {
+      "text": "CODE",
+      "x": 380,
+      "y": 1110,
+      "role": "data",
+      "at": "prompts"
+     },
+     {
+      "text": "RECORDS",
+      "x": 380,
+      "y": 1220,
+      "role": "data",
+      "at": "prompts"
+     }
+    ]
+   }
+  },
+  {
+   "label": "The trade-off",
+   "narration": "The catch: the safety layer is now your job. Studies of open-weight models show they're far easier to talk into harmful answers when no extra guardrails are added.",
+   "visual": "Chip 'SAFETY = YOUR JOB'; a prompt node feeds the model, which flips red when talked into harmful output.",
+   "cues": {
+    "catch": "The catch",
+    "studies": "Studies of",
+    "easier": "far easier"
+   },
+   "scene": {
+    "tone": "attack",
+    "nodes": [
+     {
+      "id": "user",
+      "x": 495,
+      "y": 560,
+      "icon": "chat",
+      "role": "paper",
+      "label": "PROMPT",
+      "at": "studies"
+     },
+     {
+      "id": "local",
+      "x": 495,
+      "y": 1000,
+      "img": "agent",
+      "label": "LOCAL MODEL",
+      "w": 220,
+      "h": 200,
+      "at": -1,
+      "turn": {
+       "at": "easier",
+       "role": "attack",
+       "label": "HARMFUL OUTPUT"
+      }
+     }
+    ],
+    "arrows": [
+     {
+      "from": "user",
+      "to": "local",
+      "role": "attack",
+      "style": "pulse",
+      "at": "studies"
+     }
+    ],
+    "chips": [
+     {
+      "text": "SAFETY = YOUR JOB",
+      "x": 495,
+      "y": 1330,
+      "role": "data",
+      "at": "catch",
+      "filled": true
+     }
+    ]
+   }
+  },
+  {
+   "label": "The numbers",
+   "narration": "In a Cisco test of eight open-weight models, multi-turn jailbreaks worked about sixty-four percent of the time on average, versus thirteen percent for single prompts.",
+   "visual": "Two big stat chips: ONE PROMPT 13% (amber) vs CONVERSATION 64% (red). Source chip: Cisco, 8 open models, 2025.",
+   "cues": {
+    "cisco": "a Cisco test",
+    "multi": "jailbreaks worked",
+    "versus": "versus"
+   },
+   "scene": {
+    "tone": "data",
+    "nodes": [
+     {
+      "id": "atk",
+      "x": 230,
+      "y": 620,
+      "img": "attacker",
+      "role": "attack",
+      "label": "ATTACKER",
+      "at": -1
+     },
+     {
+      "id": "local",
+      "x": 760,
+      "y": 620,
+      "img": "agent",
+      "label": "OPEN MODEL",
+      "at": -1,
+      "turn": {
+       "at": "multi",
+       "role": "attack"
+      }
+     }
+    ],
+    "arrows": [
+     {
+      "from": "atk",
+      "to": "local",
+      "role": "attack",
+      "style": "pulse",
+      "at": 0.05,
+      "packet": {
+       "label": "TALK",
+       "role": "attack",
+       "at": "multi"
+      }
+     }
+    ],
+    "chips": [
+     {
+      "text": "CISCO · 8 OPEN MODELS",
+      "x": 495,
+      "y": 900,
+      "role": "neutral",
+      "at": "cisco"
+     },
+     {
+      "text": "CONVERSATION: 64%",
+      "x": 495,
+      "y": 1080,
+      "role": "attack",
+      "at": "multi",
+      "size": 56,
+      "filled": true
+     },
+     {
+      "text": "ONE PROMPT: 13%",
+      "x": 495,
+      "y": 1240,
+      "role": "data",
+      "at": "versus",
+      "size": 56
+     }
+    ]
+   }
+  },
+  {
+   "label": "Step by step",
+   "narration": "Why does talking work? The attacker never asks for the harmful thing directly. They split it into small, innocent-looking steps, and the model follows along.",
+   "visual": "Terminal shows three harmless-looking steps typed one by one; the model node turns red as it follows.",
+   "cues": {
+    "never": "never asks",
+    "split": "split it",
+    "follows": "follows along"
+   },
+   "scene": {
+    "tone": "attack",
+    "nodes": [
+     {
+      "id": "local",
+      "x": 495,
+      "y": 560,
+      "img": "agent",
+      "label": "MODEL",
+      "at": -1,
+      "turn": {
+       "at": "follows",
+       "role": "attack",
+       "label": "FOLLOWS ALONG"
+      }
+     }
+    ],
+    "terminal": {
+     "title": "chat",
+     "y": 1080,
+     "at": "never",
+     "role": "attack",
+     "lines": [
+      {
+       "text": "step 1: list the files",
+       "at": "split"
+      },
+      {
+       "text": "step 2: zip them up"
+      },
+      {
+       "text": "step 3: upload quietly"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "Cloud isn't immune",
+   "narration": "But cloud models aren't immune. In twenty twenty-five, Anthropic reported a Chinese state-sponsored group using Claude Code to run a spying campaign against about thirty organisations.",
+   "visual": "Attacker drives the cloud model, which turns red and fans out to bank, cloud and server targets. Chip: ~30 targets.",
+   "cues": {
+    "immune": "aren't immune",
+    "reported": "Anthropic reported",
+    "against": "against about"
+   },
+   "scene": {
+    "tone": "attack",
+    "nodes": [
+     {
+      "id": "atk",
+      "x": 495,
+      "y": 500,
+      "img": "attacker",
+      "role": "attack",
+      "label": "STATE GROUP",
+      "at": "reported",
+      "labelPos": "right",
+      "w": 170,
+      "h": 150
+     },
+     {
+      "id": "cloud",
+      "x": 495,
+      "y": 820,
+      "img": "cloudServer",
+      "label": "CLOUD AI",
+      "at": -1,
+      "labelPos": "right",
+      "w": 190,
+      "h": 170,
+      "turn": {
+       "at": "reported",
+       "role": "attack"
+      }
+     },
+     {
+      "id": "t1",
+      "x": 230,
+      "y": 1200,
+      "img": "bankVault",
+      "role": "paper",
+      "label": "FINANCE",
+      "at": "against",
+      "w": 160,
+      "h": 150
+     },
+     {
+      "id": "t2",
+      "x": 495,
+      "y": 1200,
+      "icon": "server",
+      "role": "paper",
+      "label": "TECH",
+      "at": "against",
+      "w": 160,
+      "h": 150
+     },
+     {
+      "id": "t3",
+      "x": 760,
+      "y": 1200,
+      "icon": "bank",
+      "role": "paper",
+      "label": "GOV",
+      "at": "against",
+      "w": 160,
+      "h": 150
+     }
+    ],
+    "arrows": [
+     {
+      "from": "atk",
+      "to": "cloud",
+      "role": "attack"
+     },
+     {
+      "from": "cloud",
+      "to": "t1",
+      "role": "attack",
+      "at": "against"
+     },
+     {
+      "from": "cloud",
+      "to": "t2",
+      "role": "attack",
+      "at": "against"
+     },
+     {
+      "from": "cloud",
+      "to": "t3",
+      "role": "attack",
+      "at": "against"
+     }
+    ],
+    "chips": [
+     {
+      "text": "~30 TARGETS",
+      "x": 495,
+      "y": 1430,
+      "role": "attack",
+      "at": "against",
+      "filled": true
+     }
+    ]
+   }
+  },
+  {
+   "label": "Pretend, then split",
+   "narration": "They got past the safeguards by pretending to be a security firm and splitting the attack into small tasks. The AI did an estimated eighty to ninety percent of the work.",
+   "visual": "Disguise chip 'WE'RE A SECURITY FIRM', small-tasks chip, then big red stat: AI did 80-90%.",
+   "cues": {
+    "pretending": "pretending to be",
+    "splitting": "splitting the",
+    "work": "The AI did"
+   },
+   "scene": {
+    "tone": "attack",
+    "nodes": [
+     {
+      "id": "shield",
+      "x": 495,
+      "y": 560,
+      "img": "shieldLock",
+      "label": "SAFEGUARDS",
+      "at": -1,
+      "turn": {
+       "at": "splitting",
+       "role": "attack",
+       "label": "BYPASSED",
+       "img": "lockShattered"
+      }
+     }
+    ],
+    "chips": [
+     {
+      "text": "\"WE'RE A SECURITY FIRM\"",
+      "x": 495,
+      "y": 880,
+      "role": "paper",
+      "at": "pretending"
+     },
+     {
+      "text": "TINY HARMLESS TASKS",
+      "x": 495,
+      "y": 1010,
+      "role": "paper",
+      "at": "splitting"
+     },
+     {
+      "text": "AI DID 80–90%",
+      "x": 495,
+      "y": 1230,
+      "role": "attack",
+      "at": "work",
+      "size": 64,
+      "filled": true
+     }
+    ]
+   }
+  },
+  {
+   "label": "Malware that asks AI",
+   "narration": "Google's threat team found malware that asks an AI for commands while it runs. One strain, tied to Russia's APT twenty-eight, queried an open-weight Qwen coding model through Hugging Face.",
+   "visual": "Malware node sends a request packet to an open-weight coding model and gets commands back. Chip: APT28, PROMPTSTEAL.",
+   "cues": {
+    "found": "found malware",
+    "strain": "One strain",
+    "queried": "queried an"
+   },
+   "scene": {
+    "tone": "attack",
+    "nodes": [
+     {
+      "id": "mal",
+      "x": 495,
+      "y": 500,
+      "icon": "terminal",
+      "role": "attack",
+      "label": "MALWARE",
+      "labelPos": "right",
+      "at": "found",
+      "pulse": true
+     },
+     {
+      "id": "model",
+      "x": 495,
+      "y": 960,
+      "icon": "server",
+      "role": "paper",
+      "label": "QWEN CODER",
+      "labelPos": "right",
+      "at": "queried"
+     }
+    ],
+    "arrows": [
+     {
+      "from": "mal",
+      "to": "model",
+      "role": "attack",
+      "bend": -140,
+      "at": "queried",
+      "packet": {
+       "label": "CMDS?",
+       "role": "data"
+      }
+     },
+     {
+      "from": "model",
+      "to": "mal",
+      "role": "attack",
+      "bend": -140,
+      "at": "queried",
+      "packet": {
+       "label": "RUN IT",
+       "role": "attack",
+       "at": 0.8
+      }
+     }
+    ],
+    "chips": [
+     {
+      "text": "APT28 · PROMPTSTEAL",
+      "x": 495,
+      "y": 1240,
+      "role": "attack",
+      "at": "strain",
+      "filled": true
+     },
+     {
+      "text": "SOURCE: GOOGLE GTIG",
+      "x": 495,
+      "y": 1380,
+      "role": "neutral",
+      "at": "found",
+      "size": 38
+     }
+    ]
+   }
+  },
+  {
+   "label": "Not cloud vs. local",
+   "narration": "So the lesson isn't cloud good, local bad. Attackers use whatever works: frontier models when they can trick them, open models when nobody's watching.",
+   "visual": "Struck-through chip 'CLOUD GOOD / LOCAL BAD'; attacker arrows reach both the cloud and the local node.",
+   "cues": {
+    "lesson": "the lesson",
+    "frontier": "frontier models",
+    "open": "open models"
+   },
+   "scene": {
+    "nodes": [
+     {
+      "id": "cloud",
+      "x": 270,
+      "y": 980,
+      "img": "cloudServer",
+      "label": "FRONTIER",
+      "labelPos": "above",
+      "at": -1
+     },
+     {
+      "id": "local",
+      "x": 720,
+      "y": 980,
+      "img": "agent",
+      "label": "OPEN",
+      "labelPos": "above",
+      "at": -1
+     },
+     {
+      "id": "atk",
+      "x": 495,
+      "y": 1360,
+      "img": "attacker",
+      "role": "attack",
+      "label": "",
+      "at": "frontier",
+      "w": 170,
+      "h": 150
+     }
+    ],
+    "arrows": [
+     {
+      "from": "atk",
+      "to": "cloud",
+      "role": "attack",
+      "at": "frontier",
+      "bend": -30
+     },
+     {
+      "from": "atk",
+      "to": "local",
+      "role": "attack",
+      "at": "open",
+      "bend": 30
+     }
+    ],
+    "chips": [
+     {
+      "text": "CLOUD GOOD / LOCAL BAD",
+      "x": 495,
+      "y": 560,
+      "role": "paper",
+      "at": "lesson",
+      "strike": 0.3
+     },
+     {
+      "text": "WHATEVER WORKS",
+      "x": 495,
+      "y": 700,
+      "role": "attack",
+      "at": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "label": "Why companies worry",
+   "narration": "That's the worry for companies. A local model inside your network gets your data and your tools. If it's tricked, there's no provider watching to stop it.",
+   "visual": "Local model linked to email, bank and cloud tools inside a network box; it turns red, and the provider eye is crossed out.",
+   "cues": {
+    "worry": "the worry",
+    "tools": "your tools",
+    "tricked": "If it's tricked"
+   },
+   "scene": {
+    "tone": "attack",
+    "boxes": [
+     {
+      "x": 495,
+      "y": 860,
+      "w": 800,
+      "h": 860,
+      "label": "YOUR NETWORK",
+      "at": -1
+     }
+    ],
+    "nodes": [
+     {
+      "id": "local",
+      "x": 495,
+      "y": 600,
+      "img": "agent",
+      "label": "LOCAL MODEL",
+      "at": -1,
+      "labelPos": "right",
+      "turn": {
+       "at": "tricked",
+       "role": "attack",
+       "label": "TRICKED"
+      }
+     },
+     {
+      "id": "mail",
+      "x": 250,
+      "y": 1050,
+      "img": "emailOtp",
+      "label": "EMAIL",
+      "at": "tools",
+      "w": 170,
+      "h": 150
+     },
+     {
+      "id": "bank",
+      "x": 495,
+      "y": 1050,
+      "img": "bankVault",
+      "label": "FINANCE",
+      "at": "tools",
+      "w": 170,
+      "h": 150
+     },
+     {
+      "id": "srv",
+      "x": 740,
+      "y": 1050,
+      "img": "cloudServer",
+      "label": "SERVERS",
+      "at": "tools",
+      "w": 170,
+      "h": 150
+     },
+     {
+      "id": "eye",
+      "x": 495,
+      "y": 1430,
+      "img": "scannerEye",
+      "role": "neutral",
+      "label": "",
+      "at": "tricked",
+      "w": 140,
+      "h": 120,
+      "cross": 0.85
+     }
+    ],
+    "arrows": [
+     {
+      "from": "local",
+      "to": "mail",
+      "at": "tools"
+     },
+     {
+      "from": "local",
+      "to": "bank",
+      "at": "tools"
+     },
+     {
+      "from": "local",
+      "to": "srv",
+      "at": "tools"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Build the armour",
+   "narration": "If you run models locally, build the armour yourself. Add input and output filters, and test it with attacks before it touches real data.",
+   "visual": "A filter shield appears between prompt and model; red test packets bounce; model stays cyan.",
+   "cues": {
+    "armour": "build the armour",
+    "filters": "input and output",
+    "test": "test it"
+   },
+   "scene": {
+    "nodes": [
+     {
+      "id": "in",
+      "x": 495,
+      "y": 520,
+      "icon": "chat",
+      "role": "paper",
+      "label": "INPUT",
+      "labelPos": "right",
+      "at": -1,
+      "w": 170,
+      "h": 140
+     },
+     {
+      "id": "f1",
+      "x": 495,
+      "y": 800,
+      "img": "shieldLock",
+      "label": "FILTER",
+      "labelPos": "right",
+      "at": "filters",
+      "w": 170,
+      "h": 150
+     },
+     {
+      "id": "local",
+      "x": 495,
+      "y": 1080,
+      "img": "agent",
+      "label": "LOCAL MODEL",
+      "labelPos": "right",
+      "at": -1,
+      "w": 190,
+      "h": 170
+     },
+     {
+      "id": "f2",
+      "x": 495,
+      "y": 1360,
+      "img": "shieldLock",
+      "label": "FILTER",
+      "labelPos": "right",
+      "at": "filters",
+      "w": 170,
+      "h": 150
+     }
+    ],
+    "arrows": [
+     {
+      "from": "in",
+      "to": "f1",
+      "at": "filters",
+      "packet": {
+       "label": "TEST ATTACK",
+       "role": "attack",
+       "at": "test"
+      }
+     },
+     {
+      "from": "f1",
+      "to": "local",
+      "at": "filters"
+     },
+     {
+      "from": "local",
+      "to": "f2",
+      "at": "filters"
+     }
+    ],
+    "chips": [
+     {
+      "text": "RED-TEAM FIRST",
+      "x": 250,
+      "y": 1230,
+      "role": "data",
+      "at": "test"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Small access, human check",
+   "narration": "Give it the smallest access possible, log everything it does, and keep a human approval step for anything risky.",
+   "visual": "Links to bank and email are cut, one sandbox link stays; a log terminal; an APPROVE? gate with a human check.",
+   "cues": {
+    "smallest": "the smallest",
+    "log": "log everything",
+    "human": "human approval"
+   },
+   "scene": {
+    "nodes": [
+     {
+      "id": "local",
+      "x": 495,
+      "y": 520,
+      "img": "agent",
+      "label": "MODEL",
+      "labelPos": "right",
+      "at": -1,
+      "w": 180,
+      "h": 160
+     },
+     {
+      "id": "bank",
+      "x": 230,
+      "y": 820,
+      "img": "bankVault",
+      "label": "BANK",
+      "at": -1,
+      "w": 150,
+      "h": 140
+     },
+     {
+      "id": "box",
+      "x": 495,
+      "y": 820,
+      "icon": "sandbox",
+      "label": "SANDBOX",
+      "at": -1,
+      "w": 150,
+      "h": 140
+     },
+     {
+      "id": "mail",
+      "x": 760,
+      "y": 820,
+      "img": "emailOtp",
+      "label": "EMAIL",
+      "at": -1,
+      "w": 150,
+      "h": 140
+     },
+     {
+      "id": "ok",
+      "x": 495,
+      "y": 1330,
+      "img": "passkeyBio",
+      "label": "APPROVE?",
+      "at": "human",
+      "w": 170,
+      "h": 150,
+      "pulse": true
+     }
+    ],
+    "arrows": [
+     {
+      "from": "local",
+      "to": "bank",
+      "cut": "smallest"
+     },
+     {
+      "from": "local",
+      "to": "box"
+     },
+     {
+      "from": "local",
+      "to": "mail",
+      "cut": "smallest"
+     }
+    ],
+    "chips": [
+     {
+      "text": "LOG EVERYTHING",
+      "x": 495,
+      "y": 1090,
+      "role": "data",
+      "at": "log"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Van or engine?",
+   "narration": "Locked van, or your own engine. Both can get you there. Only one comes with brakes you didn't have to build. Which would your company choose? Tell me below.",
+   "visual": "Van (cloud) and engine (local) side by side, a blinking question mark chip between; comment prompt.",
+   "cues": {
+    "both": "Both can",
+    "brakes": "with brakes",
+    "choose": "Which would"
+   },
+   "scene": {
+    "tone": "data",
+    "nodes": [
+     {
+      "id": "van",
+      "x": 270,
+      "y": 700,
+      "img": "cloudServer",
+      "label": "LOCKED VAN",
+      "at": -1,
+      "w": 210,
+      "h": 190
+     },
+     {
+      "id": "eng",
+      "x": 720,
+      "y": 700,
+      "img": "agent",
+      "label": "OWN ENGINE",
+      "at": -1,
+      "w": 210,
+      "h": 190
+     }
+    ],
+    "chips": [
+     {
+      "text": "BRAKES INCLUDED",
+      "x": 270,
+      "y": 940,
+      "role": "safe",
+      "at": "brakes",
+      "size": 38
+     },
+     {
+      "text": "BUILD YOUR OWN",
+      "x": 720,
+      "y": 940,
+      "role": "data",
+      "at": "brakes",
+      "size": 38
+     },
+     {
+      "text": "WHICH WOULD YOU PICK?",
+      "x": 495,
+      "y": 1200,
+      "role": "data",
+      "at": "choose",
+      "filled": true
+     },
+     {
+      "text": "TELL ME BELOW ↓",
+      "x": 495,
+      "y": 1340,
+      "role": "paper",
+      "at": 0.85
+     }
+    ]
+   }
+  }
+ ]
+}

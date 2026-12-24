@@ -1,0 +1,397 @@
+{
+  "title": "RAG Poisoning: The Wiki Page That Lied",
+  "slug": "rag-poisoning",
+  "premise": "Milo's support chatbot told a customer refunds take ninety days. Ada explains RAG and how one edited wiki page poisons its answers.",
+  "target_seconds": 55,
+  "depth": "plain",
+  "composition": "CharacterSkit",
+  "cast": {
+    "host": {
+      "name": "Ada",
+      "role": "safe",
+      "shape": "person",
+      "voice_id": "af_heart",
+      "speed": 1.05
+    },
+    "learner": {
+      "name": "Milo",
+      "role": "data",
+      "shape": "person",
+      "voice_id": "am_puck",
+      "speed": 1.08,
+      "clips": {
+        "neutral": "confused",
+        "surprised": "confused",
+        "deadpan": "confused",
+        "pointing": "thumbs-up",
+        "blush": "thumbs-up"
+      }
+    }
+  },
+  "stage": {
+    "backdrop": "skit/bg-room.jpeg",
+    "board_rect": [
+      370,
+      1065,
+      1130,
+      1640
+    ]
+  },
+  "glossary": {
+    "new": [
+      {
+        "term": "RAG",
+        "short_def": "AI looks up your documents, then answers from them"
+      },
+      {
+        "term": "data poisoning",
+        "short_def": "planting false facts where an AI looks"
+      }
+    ],
+    "reused": [
+      "prompt injection"
+    ]
+  },
+  "board": {
+    "title": "RAG POISONING",
+    "nodes": [
+      {
+        "id": "cust",
+        "label": "CUSTOMER",
+        "icon": "wristband",
+        "x": 0.15,
+        "y": 0.2,
+        "role": "neutral"
+      },
+      {
+        "id": "bot",
+        "label": "CHATBOT",
+        "icon": "agent",
+        "x": 0.5,
+        "y": 0.2,
+        "role": "neutral"
+      },
+      {
+        "id": "docs",
+        "label": "DOCS",
+        "icon": "cloudServer",
+        "x": 0.85,
+        "y": 0.2,
+        "role": "data"
+      },
+      {
+        "id": "bad",
+        "label": "BAD EDIT",
+        "icon": "attacker",
+        "x": 0.15,
+        "y": 0.8,
+        "role": "attack"
+      },
+      {
+        "id": "page",
+        "label": "WIKI PAGE",
+        "icon": "lockShattered",
+        "x": 0.5,
+        "y": 0.8,
+        "role": "attack"
+      },
+      {
+        "id": "src",
+        "label": "SOURCE",
+        "icon": "scannerEye",
+        "x": 0.85,
+        "y": 0.8,
+        "role": "safe"
+      }
+    ],
+    "arrows": [
+      {
+        "id": "cust_bot",
+        "from": "cust",
+        "to": "bot",
+        "label": "question",
+        "role": "neutral"
+      },
+      {
+        "id": "bot_docs",
+        "from": "bot",
+        "to": "docs",
+        "label": "looks up",
+        "role": "neutral"
+      },
+      {
+        "id": "bad_page",
+        "from": "bad",
+        "to": "page",
+        "label": "edits",
+        "role": "attack"
+      },
+      {
+        "id": "page_docs",
+        "from": "page",
+        "to": "docs",
+        "label": "planted",
+        "role": "attack"
+      }
+    ],
+    "legend": [
+      {
+        "id": "lg_rag",
+        "left": "rag",
+        "right": "look up, then answer",
+        "role": "neutral"
+      },
+      {
+        "id": "lg_poison",
+        "left": "poisoning",
+        "right": "plant false facts",
+        "role": "attack"
+      },
+      {
+        "id": "lg_pi",
+        "left": "injection",
+        "right": "orders hidden in text",
+        "role": "attack"
+      },
+      {
+        "id": "lg_src",
+        "left": "source link",
+        "right": "check before acting",
+        "role": "safe"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Our support bot told a customer refunds take ninety days. Our policy is fourteen.",
+      "pause_after_ms": 250,
+      "camera": "wide_board",
+      "expression": "surprised",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "bot",
+          "at": 0.0
+        },
+        {
+          "type": "reveal",
+          "target": "cust",
+          "at": "customer"
+        }
+      ],
+      "caption_emphasis": [
+        "ninety"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Your bot read that somewhere. Bots don't invent refund policies out of spite.",
+      "pause_after_ms": 400,
+      "camera": "host_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "spite"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "It's a chatbot. It makes stuff up all the time.",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "makes",
+        "up"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Not this kind. It uses RAG. It looks up your company documents first, then answers from them.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "arrow",
+          "target": "cust_bot",
+          "at": "RAG"
+        },
+        {
+          "type": "reveal",
+          "target": "docs",
+          "at": "documents"
+        },
+        {
+          "type": "arrow",
+          "target": "bot_docs",
+          "at": "looks"
+        }
+      ],
+      "caption_emphasis": [
+        "RAG"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "So it trusts whatever is in the documents.",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "whatever"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Completely. Like a new hire with no friends.",
+      "pause_after_ms": 600,
+      "camera": "reaction",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "Completely"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "And anyone can edit the shared wiki. Someone changed one page. That's data poisoning, planting false facts where the AI looks.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "bad",
+          "at": "anyone"
+        },
+        {
+          "type": "reveal",
+          "target": "page",
+          "at": "page"
+        },
+        {
+          "type": "arrow",
+          "target": "bad_page",
+          "at": "changed"
+        },
+        {
+          "type": "arrow",
+          "target": "page_docs",
+          "at": "planting"
+        }
+      ],
+      "caption_emphasis": [
+        "poisoning"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Someone sabotaged a refund page. For fun?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "fun"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Or worse. Hide an order in there and it's prompt injection, orders hidden in what the AI reads.",
+      "pause_after_ms": 300,
+      "camera": "host_close",
+      "expression": "neutral",
+      "board_action": null,
+      "caption_emphasis": [
+        "orders"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "So the bot is only as honest as our messiest folder.",
+      "pause_after_ms": 300,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "messiest"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Lock down who can edit its sources, and make every answer show its source link.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "neutral",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "lg_rag",
+          "at": 0.02
+        },
+        {
+          "type": "reveal",
+          "target": "lg_poison",
+          "at": "Lock"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_pi",
+          "at": "edit"
+        },
+        {
+          "type": "reveal",
+          "target": "src",
+          "at": "show"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_src",
+          "at": "link"
+        }
+      ],
+      "caption_emphasis": [
+        "source"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Then a human can check the link before believing it.",
+      "pause_after_ms": 300,
+      "camera": "learner_close",
+      "expression": "blush",
+      "board_action": null,
+      "caption_emphasis": [
+        "check"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Habit for today: if an AI answer matters, click its source before you act on it.",
+      "pause_after_ms": 0,
+      "camera": "host_close",
+      "expression": "pointing",
+      "board_action": null,
+      "caption_emphasis": [
+        "source"
+      ]
+    }
+  ]
+}

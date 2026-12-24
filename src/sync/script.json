@@ -1,0 +1,893 @@
+{
+ "_comment": "Written by cyber-explainer-script. Cues are exact narration phrases; scene drives the CyberExplainer composition.",
+ "title": "Why the Superintelligence Race Has No Rules",
+ "slug": "why-the-superintelligence-race-has-no-rules",
+ "composition": "CyberExplainer",
+ "beats": [
+  {
+   "label": "A race with no rulebook",
+   "narration": "The biggest tech race in history has no agreed safety rules. Not between countries, not between companies. Here's why that's so hard to fix.",
+   "visual": "Three racers (country/lab nodes) with arrows to a pulsing superintelligence goal; empty rulebook chip.",
+   "cues": {
+    "race": "tech race",
+    "rules": "safety rules",
+    "countries": "between countries",
+    "fix": "hard to fix"
+   },
+   "scene": {
+    "tone": "data",
+    "nodes": [
+     {
+      "id": "goal",
+      "x": 495,
+      "y": 520,
+      "img": "agent",
+      "role": "data",
+      "label": "SUPERINTELLIGENCE",
+      "labelPos": "right",
+      "at": -1,
+      "w": 200,
+      "h": 180,
+      "pulse": true
+     },
+     {
+      "id": "a",
+      "x": 230,
+      "y": 1130,
+      "icon": "server",
+      "role": "paper",
+      "label": "LAB A",
+      "at": "countries",
+      "w": 150,
+      "h": 140
+     },
+     {
+      "id": "b",
+      "x": 495,
+      "y": 1130,
+      "icon": "bank",
+      "role": "paper",
+      "label": "NATION B",
+      "at": "countries",
+      "w": 150,
+      "h": 140
+     },
+     {
+      "id": "c",
+      "x": 760,
+      "y": 1130,
+      "icon": "server",
+      "role": "paper",
+      "label": "LAB C",
+      "at": "countries",
+      "w": 150,
+      "h": 140
+     }
+    ],
+    "arrows": [
+     {
+      "from": "a",
+      "to": "goal",
+      "role": "data",
+      "style": "pulse",
+      "at": "countries"
+     },
+     {
+      "from": "b",
+      "to": "goal",
+      "role": "data",
+      "style": "pulse",
+      "at": "countries"
+     },
+     {
+      "from": "c",
+      "to": "goal",
+      "role": "data",
+      "style": "pulse",
+      "at": "countries"
+     }
+    ],
+    "chips": [
+     {
+      "text": "SHARED SAFETY RULES: NONE",
+      "x": 495,
+      "y": 1420,
+      "role": "attack",
+      "at": "rules",
+      "filled": true
+     }
+    ]
+   }
+  },
+  {
+   "label": "Same brain, two uses",
+   "narration": "The core problem: the same reasoning that discovers new medicines can also find software weaknesses and run autonomous cyber and defence systems.",
+   "visual": "One AI node branches: cyan arrow to breakthroughs, red arrow to cyber weapons and autonomous defence.",
+   "cues": {
+    "core": "The core problem",
+    "medicines": "new medicines",
+    "weaknesses": "software weaknesses",
+    "autonomous": "run autonomous"
+   },
+   "scene": {
+    "nodes": [
+     {
+      "id": "ai",
+      "x": 495,
+      "y": 540,
+      "img": "agent",
+      "label": "SAME AI",
+      "labelPos": "right",
+      "at": -1,
+      "w": 210,
+      "h": 190
+     },
+     {
+      "id": "med",
+      "x": 250,
+      "y": 1050,
+      "icon": "check",
+      "role": "safe",
+      "label": "BREAKTHROUGHS",
+      "at": "medicines"
+     },
+     {
+      "id": "cyber",
+      "x": 740,
+      "y": 1050,
+      "img": "lockShattered",
+      "role": "attack",
+      "label": "CYBER ATTACK",
+      "at": "weaknesses"
+     },
+     {
+      "id": "def",
+      "x": 740,
+      "y": 1390,
+      "img": "scannerEye",
+      "role": "attack",
+      "label": "AUTONOMOUS DEFENCE",
+      "labelPos": "above",
+      "at": "autonomous",
+      "w": 150,
+      "h": 130
+     }
+    ],
+    "arrows": [
+     {
+      "from": "ai",
+      "to": "med",
+      "at": "medicines",
+      "bend": 30
+     },
+     {
+      "from": "ai",
+      "to": "cyber",
+      "role": "attack",
+      "at": "weaknesses",
+      "bend": -30
+     }
+    ]
+   }
+  },
+  {
+   "label": "Pausing feels like losing",
+   "narration": "So every government asks the same question. If we pause and they don't, do we fall behind on both? Pausing starts to feel like losing.",
+   "visual": "Country A pauses (dims) while Country B races ahead; chip PAUSE = LOSE?",
+   "cues": {
+    "asks": "asks the same",
+    "pause": "If we pause",
+    "behind": "fall behind",
+    "losing": "feel like losing"
+   },
+   "scene": {
+    "tone": "attack",
+    "nodes": [
+     {
+      "id": "a",
+      "x": 270,
+      "y": 700,
+      "icon": "bank",
+      "role": "safe",
+      "label": "US",
+      "at": -1,
+      "dim": "behind"
+     },
+     {
+      "id": "b",
+      "x": 720,
+      "y": 700,
+      "icon": "bank",
+      "role": "attack",
+      "label": "THEM",
+      "at": -1,
+      "pulse": true
+     }
+    ],
+    "chips": [
+     {
+      "text": "PAUSE",
+      "x": 270,
+      "y": 950,
+      "role": "safe",
+      "at": "pause"
+     },
+     {
+      "text": "KEEP GOING",
+      "x": 720,
+      "y": 950,
+      "role": "attack",
+      "at": "pause"
+     },
+     {
+      "text": "FALL BEHIND?",
+      "x": 270,
+      "y": 1080,
+      "role": "data",
+      "at": "behind"
+     },
+     {
+      "text": "PAUSE = LOSE?",
+      "x": 495,
+      "y": 1320,
+      "role": "attack",
+      "at": "losing",
+      "size": 58,
+      "filled": true
+     }
+    ]
+   }
+  },
+  {
+   "label": "The arms-race dilemma",
+   "narration": "That's a classic arms-race dilemma. Everyone would be safer if all slowed down together, but nobody can trust the others to actually do it.",
+   "visual": "Two nodes linked by a trust line that gets cut; outcome chips: both slow = safer, both race = risky.",
+   "cues": {
+    "classic": "a classic",
+    "safer": "would be safer",
+    "trust": "can trust"
+   },
+   "scene": {
+    "tone": "data",
+    "nodes": [
+     {
+      "id": "a",
+      "x": 250,
+      "y": 560,
+      "icon": "bank",
+      "role": "safe",
+      "label": "SIDE A",
+      "at": -1,
+      "w": 170,
+      "h": 150
+     },
+     {
+      "id": "b",
+      "x": 740,
+      "y": 560,
+      "icon": "bank",
+      "role": "safe",
+      "label": "SIDE B",
+      "at": -1,
+      "w": 170,
+      "h": 150
+     }
+    ],
+    "arrows": [
+     {
+      "from": "a",
+      "to": "b",
+      "style": "dashed",
+      "at": "safer",
+      "cut": "trust"
+     },
+     {
+      "from": "b",
+      "to": "a",
+      "style": "dashed",
+      "at": "safer",
+      "bend": 60,
+      "cut": "trust"
+     }
+    ],
+    "chips": [
+     {
+      "text": "BOTH SLOW → SAFER",
+      "x": 495,
+      "y": 950,
+      "role": "safe",
+      "at": "safer"
+     },
+     {
+      "text": "ONE SLOWS → BEHIND",
+      "x": 495,
+      "y": 1080,
+      "role": "data",
+      "at": 0.6
+     },
+     {
+      "text": "BOTH RACE → RISKY",
+      "x": 495,
+      "y": 1210,
+      "role": "attack",
+      "at": "trust",
+      "filled": true
+     },
+     {
+      "text": "NO TRUST",
+      "x": 495,
+      "y": 1360,
+      "role": "attack",
+      "at": "trust"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Mostly voluntary",
+   "narration": "What exists today is mostly voluntary. In twenty twenty-three, twenty-eight countries and the EU signed the Bletchley Declaration on AI risks. It set no binding rules.",
+   "visual": "Document node 'Bletchley 2023'; chips: 28 countries + EU; binding rules: none.",
+   "cues": {
+    "voluntary": "mostly voluntary",
+    "signed": "signed the",
+    "binding": "no binding"
+   },
+   "scene": {
+    "nodes": [
+     {
+      "id": "doc",
+      "x": 495,
+      "y": 600,
+      "icon": "page",
+      "role": "paper",
+      "label": "BLETCHLEY · 2023",
+      "labelPos": "right",
+      "at": "signed",
+      "w": 180,
+      "h": 170
+     }
+    ],
+    "chips": [
+     {
+      "text": "VOLUNTARY",
+      "x": 495,
+      "y": 420,
+      "role": "data",
+      "at": "voluntary"
+     },
+     {
+      "text": "28 COUNTRIES + EU",
+      "x": 495,
+      "y": 900,
+      "role": "safe",
+      "at": "signed",
+      "size": 52
+     },
+     {
+      "text": "BINDING RULES: NONE",
+      "x": 495,
+      "y": 1150,
+      "role": "attack",
+      "at": "binding",
+      "filled": true,
+      "size": 52
+     }
+    ]
+   }
+  },
+  {
+   "label": "Promises, not laws",
+   "narration": "In twenty twenty-four, sixteen AI companies signed voluntary safety commitments in Seoul. Useful, but nobody can force them to keep their word.",
+   "visual": "Company nodes sign a promise chip; enforcement lock node is crossed out.",
+   "cues": {
+    "companies": "sixteen AI companies",
+    "commitments": "safety commitments",
+    "force": "can force"
+   },
+   "scene": {
+    "nodes": [
+     {
+      "id": "c1",
+      "x": 230,
+      "y": 640,
+      "icon": "server",
+      "role": "safe",
+      "label": "LAB",
+      "at": "companies",
+      "w": 140,
+      "h": 130
+     },
+     {
+      "id": "c2",
+      "x": 495,
+      "y": 640,
+      "icon": "server",
+      "role": "safe",
+      "label": "LAB",
+      "at": "companies",
+      "w": 140,
+      "h": 130
+     },
+     {
+      "id": "c3",
+      "x": 760,
+      "y": 640,
+      "icon": "server",
+      "role": "safe",
+      "label": "LAB",
+      "at": "companies",
+      "w": 140,
+      "h": 130
+     },
+     {
+      "id": "lock",
+      "x": 495,
+      "y": 1250,
+      "img": "shieldLock",
+      "role": "neutral",
+      "label": "ENFORCEMENT",
+      "at": "force",
+      "cross": "force",
+      "w": 170,
+      "h": 150
+     }
+    ],
+    "chips": [
+     {
+      "text": "SEOUL 2024 · 16 COMPANIES",
+      "x": 495,
+      "y": 920,
+      "role": "data",
+      "at": "commitments",
+      "filled": true
+     }
+    ]
+   }
+  },
+  {
+   "label": "Paris split",
+   "narration": "At the twenty twenty-five Paris summit, the United States and the United Kingdom declined to sign the final statement. The table split instead of tightening.",
+   "visual": "Summit box with signer nodes; US and UK nodes dim and get crossed: did not sign.",
+   "cues": {
+    "paris": "Paris summit",
+    "declined": "declined to sign",
+    "split": "table split"
+   },
+   "scene": {
+    "tone": "attack",
+    "boxes": [
+     {
+      "x": 495,
+      "y": 860,
+      "w": 800,
+      "h": 760,
+      "label": "PARIS · 2025",
+      "at": "paris"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "us",
+      "x": 300,
+      "y": 760,
+      "icon": "bank",
+      "role": "paper",
+      "label": "US",
+      "at": -1,
+      "cross": "declined",
+      "dim": "split"
+     },
+     {
+      "id": "uk",
+      "x": 690,
+      "y": 760,
+      "icon": "bank",
+      "role": "paper",
+      "label": "UK",
+      "at": -1,
+      "cross": "declined",
+      "dim": "split"
+     }
+    ],
+    "chips": [
+     {
+      "text": "DID NOT SIGN",
+      "x": 495,
+      "y": 1080,
+      "role": "attack",
+      "at": "declined",
+      "filled": true
+     },
+     {
+      "text": "SPLIT, NOT TIGHTER",
+      "x": 495,
+      "y": 1400,
+      "role": "data",
+      "at": "split"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Experts disagree",
+   "narration": "In late twenty twenty-five, scientists including Geoffrey Hinton and Yoshua Bengio signed a statement calling for a ban on building superintelligence until it can be done safely. Others say a ban can't be enforced.",
+   "visual": "Two opposed camps: PROHIBIT UNTIL SAFE (cyan) vs CAN'T ENFORCE (amber), arrows clash in the middle.",
+   "cues": {
+    "scientists": "scientists including",
+    "ban": "calling for a ban",
+    "others": "Others say"
+   },
+   "scene": {
+    "nodes": [
+     {
+      "id": "pro",
+      "x": 250,
+      "y": 720,
+      "img": "shieldLock",
+      "label": "PAUSE CAMP",
+      "at": "scientists"
+     },
+     {
+      "id": "con",
+      "x": 740,
+      "y": 720,
+      "img": "cloudServer",
+      "role": "data",
+      "label": "SKEPTICS",
+      "at": "others"
+     }
+    ],
+    "arrows": [
+     {
+      "from": "pro",
+      "to": "con",
+      "at": "others",
+      "bend": -60,
+      "role": "safe"
+     },
+     {
+      "from": "con",
+      "to": "pro",
+      "at": "others",
+      "bend": -60,
+      "role": "data"
+     }
+    ],
+    "chips": [
+     {
+      "text": "\"BAN UNTIL PROVEN SAFE\"",
+      "x": 495,
+      "y": 1060,
+      "role": "safe",
+      "at": "ban"
+     },
+     {
+      "text": "\"CAN'T BE ENFORCED\"",
+      "x": 495,
+      "y": 1200,
+      "role": "data",
+      "at": "others"
+     },
+     {
+      "text": "FLI STATEMENT · OCT 2025",
+      "x": 495,
+      "y": 1400,
+      "role": "neutral",
+      "at": "ban",
+      "size": 34
+     }
+    ]
+   }
+  },
+  {
+   "label": "What rules need",
+   "narration": "Rules need three things: a clear line, a way to check, and a penalty. With AI, all three are blurry.",
+   "visual": "Three nodes (line, check, penalty) light up, then all dim to blurry.",
+   "cues": {
+    "line": "a clear line",
+    "check": "a way to check",
+    "penalty": "and a penalty",
+    "blurry": "all three"
+   },
+   "scene": {
+    "tone": "data",
+    "nodes": [
+     {
+      "id": "line",
+      "x": 230,
+      "y": 760,
+      "icon": "x",
+      "role": "safe",
+      "label": "CLEAR LINE",
+      "at": "line",
+      "w": 160,
+      "h": 150,
+      "dim": "blurry"
+     },
+     {
+      "id": "chk",
+      "x": 495,
+      "y": 760,
+      "img": "scannerEye",
+      "label": "CHECKS",
+      "at": "check",
+      "w": 160,
+      "h": 150,
+      "dim": "blurry"
+     },
+     {
+      "id": "pen",
+      "x": 760,
+      "y": 760,
+      "img": "shieldLock",
+      "label": "PENALTY",
+      "at": "penalty",
+      "w": 160,
+      "h": 150,
+      "dim": "blurry"
+     }
+    ],
+    "chips": [
+     {
+      "text": "WITH AI: ALL BLURRY",
+      "x": 495,
+      "y": 1150,
+      "role": "data",
+      "at": "blurry",
+      "filled": true,
+      "size": 52
+     }
+    ]
+   }
+  },
+  {
+   "label": "Hard to verify",
+   "narration": "You can count missiles from satellites. You can't count what a model has learned from the outside. Training runs happen inside private data centres.",
+   "visual": "Satellite eye can see a missile chip; it can't see inside a dashed private data-centre box with the model.",
+   "cues": {
+    "missiles": "count missiles",
+    "learned": "has learned",
+    "runs": "Training runs"
+   },
+   "scene": {
+    "tone": "attack",
+    "boxes": [
+     {
+      "x": 495,
+      "y": 1150,
+      "w": 700,
+      "h": 520,
+      "label": "PRIVATE DATA CENTRE",
+      "dashed": true,
+      "at": "runs"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "eye",
+      "x": 495,
+      "y": 480,
+      "img": "scannerEye",
+      "label": "INSPECTOR",
+      "labelPos": "right",
+      "at": -1,
+      "w": 170,
+      "h": 150,
+      "turn": {
+       "at": "learned",
+       "role": "attack",
+       "label": "CAN'T SEE IN"
+      }
+     },
+     {
+      "id": "model",
+      "x": 495,
+      "y": 1150,
+      "img": "agent",
+      "label": "MODEL",
+      "labelPos": "right",
+      "at": "learned",
+      "w": 190,
+      "h": 170
+     }
+    ],
+    "arrows": [
+     {
+      "from": "eye",
+      "to": "model",
+      "role": "attack",
+      "style": "dashed",
+      "at": "learned",
+      "cut": "runs"
+     }
+    ],
+    "chips": [
+     {
+      "text": "MISSILES: COUNTABLE",
+      "x": 495,
+      "y": 740,
+      "role": "safe",
+      "at": "missiles"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Ideas on the table",
+   "narration": "There are ideas: tracking the specialist chips, shared safety testing, and reporting the biggest training runs. None are global law yet.",
+   "visual": "Three idea chips appear in order; final red chip: global law, not yet.",
+   "cues": {
+    "chips": "tracking the",
+    "testing": "shared safety testing",
+    "reporting": "reporting the biggest",
+    "none": "None are"
+   },
+   "scene": {
+    "nodes": [
+     {
+      "id": "chip",
+      "x": 250,
+      "y": 560,
+      "icon": "server",
+      "role": "safe",
+      "label": "TRACK CHIPS",
+      "at": "chips",
+      "w": 160,
+      "h": 140
+     },
+     {
+      "id": "test",
+      "x": 740,
+      "y": 560,
+      "img": "scannerEye",
+      "label": "SHARED TESTS",
+      "at": "testing",
+      "w": 160,
+      "h": 140
+     }
+    ],
+    "chips": [
+     {
+      "text": "REPORT BIG TRAINING RUNS",
+      "x": 495,
+      "y": 920,
+      "role": "safe",
+      "at": "reporting"
+     },
+     {
+      "text": "GLOBAL LAW: NOT YET",
+      "x": 495,
+      "y": 1180,
+      "role": "attack",
+      "at": "none",
+      "filled": true,
+      "size": 52
+     }
+    ]
+   }
+  },
+  {
+   "label": "Why it matters to you",
+   "narration": "Why should you care? The same systems will run inside the tools, networks, and defences you rely on every day.",
+   "visual": "AI node wired to email, bank, cloud and security nodes.",
+   "cues": {
+    "care": "should you care",
+    "tools": "inside the tools"
+   },
+   "scene": {
+    "nodes": [
+     {
+      "id": "ai",
+      "x": 495,
+      "y": 560,
+      "img": "agent",
+      "label": "FRONTIER AI",
+      "labelPos": "right",
+      "at": -1,
+      "w": 200,
+      "h": 180
+     },
+     {
+      "id": "mail",
+      "x": 230,
+      "y": 1050,
+      "img": "emailOtp",
+      "label": "EMAIL",
+      "at": "tools",
+      "w": 150,
+      "h": 140
+     },
+     {
+      "id": "bank",
+      "x": 495,
+      "y": 1050,
+      "img": "bankVault",
+      "label": "MONEY",
+      "at": "tools",
+      "w": 150,
+      "h": 140
+     },
+     {
+      "id": "def",
+      "x": 760,
+      "y": 1050,
+      "img": "shieldLock",
+      "label": "DEFENCE",
+      "at": "tools",
+      "w": 150,
+      "h": 140
+     }
+    ],
+    "arrows": [
+     {
+      "from": "ai",
+      "to": "mail",
+      "at": "tools"
+     },
+     {
+      "from": "ai",
+      "to": "bank",
+      "at": "tools"
+     },
+     {
+      "from": "ai",
+      "to": "def",
+      "at": "tools"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Your call",
+   "narration": "So, should the world slow down together, or is the race impossible to stop? Tell me below.",
+   "visual": "Two choice chips: SLOW DOWN TOGETHER vs UNSTOPPABLE RACE; comment prompt.",
+   "cues": {
+    "slow": "slow down together",
+    "race": "or is the race",
+    "below": "Tell me below"
+   },
+   "scene": {
+    "tone": "data",
+    "nodes": [
+     {
+      "id": "goal",
+      "x": 495,
+      "y": 560,
+      "img": "agent",
+      "role": "data",
+      "label": "?",
+      "labelPos": "right",
+      "at": -1,
+      "w": 200,
+      "h": 180,
+      "pulse": true
+     }
+    ],
+    "chips": [
+     {
+      "text": "SLOW DOWN TOGETHER",
+      "x": 495,
+      "y": 900,
+      "role": "safe",
+      "at": "slow"
+     },
+     {
+      "text": "UNSTOPPABLE RACE",
+      "x": 495,
+      "y": 1040,
+      "role": "attack",
+      "at": "race"
+     },
+     {
+      "text": "TELL ME BELOW ↓",
+      "x": 495,
+      "y": 1280,
+      "role": "paper",
+      "at": "below",
+      "filled": true
+     }
+    ]
+   }
+  }
+ ]
+}

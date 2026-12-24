@@ -1,0 +1,425 @@
+{
+  "title": "Zero Trust: Why Payroll Asks Again",
+  "slug": "zero-trust",
+  "premise": "Milo is annoyed that payroll makes him prove who he is after he already logged in. Ada explains zero trust with the real setup (VPN vs per-request checks), Bouncer, a dry security engineer, supplies the operational pushback.",
+  "target_seconds": 60,
+  "depth": "plain",
+  "composition": "CharacterSkit",
+  "cast": {
+    "host": {
+      "name": "Ada",
+      "role": "safe",
+      "shape": "person",
+      "voice_id": "af_heart",
+      "speed": 1.05
+    },
+    "learner": {
+      "name": "Milo",
+      "role": "data",
+      "shape": "person",
+      "voice_id": "am_puck",
+      "speed": 1.08,
+      "clips": {
+        "neutral": "confused",
+        "surprised": "confused",
+        "deadpan": "confused",
+        "pointing": "thumbs-up",
+        "blush": "thumbs-up"
+      }
+    },
+    "mascot": {
+      "name": "Bouncer",
+      "role": "attack",
+      "shape": "person",
+      "voice_id": "bm_george",
+      "speed": 0.95
+    }
+  },
+  "stage": {
+    "backdrop": "skit/bg-room.jpeg",
+    "board_rect": [
+      370,
+      1065,
+      1130,
+      1640
+    ]
+  },
+  "board": {
+    "title": "ZERO TRUST",
+    "nodes": [
+      {
+        "id": "attacker",
+        "label": "ATTACKER",
+        "icon": "attacker",
+        "x": 0.15,
+        "y": 0.2,
+        "role": "attack"
+      },
+      {
+        "id": "vpn",
+        "label": "VPN",
+        "icon": "shieldLock",
+        "x": 0.5,
+        "y": 0.2,
+        "role": "neutral"
+      },
+      {
+        "id": "allapps",
+        "label": "ALL APPS",
+        "icon": "bankVault",
+        "x": 0.85,
+        "y": 0.2,
+        "role": "data"
+      },
+      {
+        "id": "you",
+        "label": "YOU",
+        "icon": "agent",
+        "x": 0.15,
+        "y": 0.8,
+        "role": "safe"
+      },
+      {
+        "id": "check",
+        "label": "CHECK",
+        "icon": "scannerEye",
+        "x": 0.5,
+        "y": 0.8,
+        "role": "safe"
+      },
+      {
+        "id": "oneapp",
+        "label": "ONE APP",
+        "icon": "cloudServer",
+        "x": 0.85,
+        "y": 0.8,
+        "role": "safe"
+      }
+    ],
+    "arrows": [
+      {
+        "id": "atk_vpn",
+        "from": "attacker",
+        "to": "vpn",
+        "label": "1 password",
+        "role": "attack"
+      },
+      {
+        "id": "vpn_all",
+        "from": "vpn",
+        "to": "allapps",
+        "label": "trusted",
+        "role": "attack"
+      },
+      {
+        "id": "you_check",
+        "from": "you",
+        "to": "check",
+        "label": "every ask",
+        "role": "safe"
+      },
+      {
+        "id": "check_one",
+        "from": "check",
+        "to": "oneapp",
+        "label": "just this",
+        "role": "safe"
+      }
+    ],
+    "legend": [
+      {
+        "id": "lg_vpn",
+        "left": "vpn",
+        "right": "one gate, then inside",
+        "role": "neutral"
+      },
+      {
+        "id": "lg_check",
+        "left": "check",
+        "right": "who + device + risk",
+        "role": "safe"
+      },
+      {
+        "id": "lg_one",
+        "left": "one app",
+        "right": "only what you need",
+        "role": "safe"
+      },
+      {
+        "id": "lg_zt",
+        "left": "zero trust",
+        "right": "verify every request",
+        "role": "data"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "I logged in an hour ago. Why is payroll asking who I am again?",
+      "pause_after_ms": 250,
+      "camera": "wide_board",
+      "expression": "surprised",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "you",
+          "at": 0
+        },
+        {
+          "type": "reveal",
+          "target": "oneapp",
+          "at": "payroll"
+        }
+      ],
+      "caption_emphasis": [
+        "again"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Because payroll doesn't care that you logged in. It cares who's asking right now.",
+      "pause_after_ms": 300,
+      "camera": "host_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "right",
+        "now"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "We have a VPN. Isn't that the whole point?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "VPN"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "A VPN is one front gate. Once you're through, the network mostly assumes you belong.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "vpn",
+          "at": "VPN"
+        },
+        {
+          "type": "reveal",
+          "target": "allapps",
+          "at": "network"
+        },
+        {
+          "type": "arrow",
+          "target": "vpn_all",
+          "at": "belong"
+        }
+      ],
+      "caption_emphasis": [
+        "one",
+        "gate"
+      ]
+    },
+    {
+      "speaker": "mascot",
+      "voice_id": "bm_george",
+      "line": "So does anyone holding your password.",
+      "pause_after_ms": 500,
+      "camera": "reaction",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "anyone"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "One tricked password, and an attacker walks through the same gate you do.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "attacker",
+          "at": "attacker"
+        },
+        {
+          "type": "arrow",
+          "target": "atk_vpn",
+          "at": "gate"
+        },
+        {
+          "type": "highlight",
+          "target": "allapps",
+          "at": "same"
+        }
+      ],
+      "caption_emphasis": [
+        "same",
+        "gate"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "So add a stronger gate. Problem solved.",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "stronger"
+      ]
+    },
+    {
+      "speaker": "mascot",
+      "voice_id": "bm_george",
+      "line": "Gates don't watch who's already inside. I check every door, every time.",
+      "pause_after_ms": 400,
+      "camera": "reaction",
+      "expression": "pointing",
+      "board_action": null,
+      "caption_emphasis": [
+        "every"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Zero trust checks each request. Who you are, which device, and whether this looks normal.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "strike",
+          "target": "vpn",
+          "at": 0.03
+        },
+        {
+          "type": "reveal",
+          "target": "check",
+          "at": "checks"
+        },
+        {
+          "type": "arrow",
+          "target": "you_check",
+          "at": "who"
+        },
+        {
+          "type": "arrow",
+          "target": "check_one",
+          "at": "normal"
+        }
+      ],
+      "caption_emphasis": [
+        "each",
+        "request"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Great. So I get prompted all day.",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "all",
+        "day"
+      ]
+    },
+    {
+      "speaker": "mascot",
+      "voice_id": "bm_george",
+      "line": "Only when something changes. New laptop, new country, payroll edits at three a.m.",
+      "pause_after_ms": 500,
+      "camera": "reaction",
+      "expression": "neutral",
+      "board_action": null,
+      "caption_emphasis": [
+        "changes",
+        "three"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "And each check opens one app, not the whole building. A stolen login gets you a lot less.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "neutral",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "lg_vpn",
+          "at": 0.02
+        },
+        {
+          "type": "reveal",
+          "target": "lg_check",
+          "at": "check"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_one",
+          "at": "app"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_zt",
+          "at": "stolen"
+        }
+      ],
+      "caption_emphasis": [
+        "one",
+        "less"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Fine. Annoying, but fair.",
+      "pause_after_ms": 350,
+      "camera": "learner_close",
+      "expression": "blush",
+      "board_action": null,
+      "caption_emphasis": [
+        "fair"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Annoying is the point. Habit for today: never approve a login prompt you didn't start.",
+      "pause_after_ms": 0,
+      "camera": "host_close",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "highlight",
+          "target": "check",
+          "at": "prompt"
+        }
+      ],
+      "caption_emphasis": [
+        "never",
+        "didn't"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "title": "Zero Trust, Explained Like You're Five",
+  "slug": "zero-trust-eli5",
+  "premise": "Ada explains zero trust to Milo with a castle vs. nightclub analogy while Bouncer, a deadpan security bot, refuses to trust anyone.",
+  "target_seconds": 50,
+  "composition": "CharacterSkit",
+  "cast": {
+    "host": {
+      "name": "Ada",
+      "role": "safe",
+      "shape": "person",
+      "voice_id": "af_heart",
+      "speed": 1.05
+    },
+    "learner": {
+      "name": "Milo",
+      "role": "data",
+      "shape": "person",
+      "voice_id": "am_puck",
+      "speed": 1.08
+    },
+    "mascot": {
+      "name": "Bouncer",
+      "role": "attack",
+      "shape": "bot",
+      "voice_id": "bm_george",
+      "speed": 0.95
+    }
+  },
+  "board": {
+    "title": "ZERO TRUST (AGE 5)",
+    "nodes": [
+      {
+        "id": "thief",
+        "label": "THIEF",
+        "icon": "attacker",
+        "x": 0.15,
+        "y": 0.25,
+        "role": "attack"
+      },
+      {
+        "id": "wall",
+        "label": "WALL",
+        "icon": "shieldLock",
+        "x": 0.5,
+        "y": 0.25,
+        "role": "neutral"
+      },
+      {
+        "id": "castle",
+        "label": "CASTLE",
+        "icon": "bankVault",
+        "x": 0.85,
+        "y": 0.25,
+        "role": "data"
+      },
+      {
+        "id": "guest",
+        "label": "GUEST",
+        "icon": "agent",
+        "x": 0.15,
+        "y": 0.6,
+        "role": "safe"
+      },
+      {
+        "id": "bouncer",
+        "label": "BOUNCER",
+        "icon": "scannerEye",
+        "x": 0.5,
+        "y": 0.6,
+        "role": "safe"
+      },
+      {
+        "id": "room",
+        "label": "ROOM",
+        "icon": "cloudServer",
+        "x": 0.85,
+        "y": 0.6,
+        "role": "safe"
+      }
+    ],
+    "arrows": [
+      {
+        "id": "thief_wall",
+        "from": "thief",
+        "to": "wall",
+        "label": "1 password",
+        "role": "attack"
+      },
+      {
+        "id": "wall_castle",
+        "from": "wall",
+        "to": "castle",
+        "label": "all of it",
+        "role": "attack"
+      },
+      {
+        "id": "guest_bouncer",
+        "from": "guest",
+        "to": "bouncer",
+        "label": "wristband?",
+        "role": "safe"
+      },
+      {
+        "id": "bouncer_room",
+        "from": "bouncer",
+        "to": "room",
+        "label": "this door",
+        "role": "safe"
+      }
+    ],
+    "legend": [
+      {
+        "id": "lg_guest",
+        "left": "guest",
+        "right": "you / your laptop",
+        "role": "safe"
+      },
+      {
+        "id": "lg_band",
+        "left": "wristband",
+        "right": "your login token",
+        "role": "data"
+      },
+      {
+        "id": "lg_bouncer",
+        "left": "bouncer",
+        "right": "policy check",
+        "role": "safe"
+      },
+      {
+        "id": "lg_room",
+        "left": "room",
+        "right": "an app or file",
+        "role": "safe"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Okay, Milo. Zero trust, explained like you're five.",
+      "pause_after_ms": 250,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "castle",
+          "at": 0
+        }
+      ],
+      "caption_emphasis": [
+        "zero",
+        "trust"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "I'm thirty four.",
+      "pause_after_ms": 550,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "thirty",
+        "four"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Old security was a castle. Get past the wall once, and you can wander anywhere.",
+      "pause_after_ms": 250,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "wall",
+          "at": "wall"
+        },
+        {
+          "type": "arrow",
+          "target": "wall_castle",
+          "at": "anywhere"
+        }
+      ],
+      "caption_emphasis": [
+        "castle",
+        "anywhere"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Anywhere? Like the snack cupboard?",
+      "pause_after_ms": 300,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "snack"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Exactly. One stolen password, and the thief gets the whole castle.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "thief",
+          "at": "thief"
+        },
+        {
+          "type": "arrow",
+          "target": "thief_wall",
+          "at": "password"
+        },
+        {
+          "type": "highlight",
+          "target": "castle",
+          "at": "whole"
+        }
+      ],
+      "caption_emphasis": [
+        "stolen",
+        "whole"
+      ]
+    },
+    {
+      "speaker": "mascot",
+      "voice_id": "bm_george",
+      "line": "Which is why I don't do castles.",
+      "pause_after_ms": 500,
+      "camera": "reaction",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "castles"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Zero trust is a nightclub, where every single door has its own bouncer.",
+      "pause_after_ms": 250,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "strike",
+          "target": "wall",
+          "at": 0.05
+        },
+        {
+          "type": "reveal",
+          "target": "guest",
+          "at": "nightclub"
+        },
+        {
+          "type": "reveal",
+          "target": "bouncer",
+          "at": "bouncer"
+        },
+        {
+          "type": "reveal",
+          "target": "room",
+          "at": "door"
+        }
+      ],
+      "caption_emphasis": [
+        "every",
+        "door"
+      ]
+    },
+    {
+      "speaker": "mascot",
+      "voice_id": "bm_george",
+      "line": "Wristband. Every door. Every time. No exceptions.",
+      "pause_after_ms": 300,
+      "camera": "reaction",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "arrow",
+          "target": "guest_bouncer",
+          "at": "wristband"
+        },
+        {
+          "type": "arrow",
+          "target": "bouncer_room",
+          "at": "time"
+        }
+      ],
+      "caption_emphasis": [
+        "every",
+        "no"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Even if I was just in the kitchen?",
+      "pause_after_ms": 400,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "kitchen"
+      ]
+    },
+    {
+      "speaker": "mascot",
+      "voice_id": "bm_george",
+      "line": "Especially if you were just in the kitchen.",
+      "pause_after_ms": 700,
+      "camera": "reaction",
+      "expression": "deadpan",
+      "board_action": [
+        {
+          "type": "highlight",
+          "target": "bouncer",
+          "at": "especially"
+        }
+      ],
+      "caption_emphasis": [
+        "especially"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "So the guest is you, the wristband is your login, the bouncer checks every request, and the rooms are your apps.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "neutral",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "lg_guest",
+          "at": "guest"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_band",
+          "at": "wristband"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_bouncer",
+          "at": "checks"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_room",
+          "at": "rooms"
+        }
+      ],
+      "caption_emphasis": [
+        "every",
+        "request"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "So nobody trusts me. Cool. Cool cool cool.",
+      "pause_after_ms": 400,
+      "camera": "learner_close",
+      "expression": "blush",
+      "board_action": null,
+      "caption_emphasis": [
+        "nobody"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Nobody trusts anybody. That's the point. Never trust, always verify.",
+      "pause_after_ms": 0,
+      "camera": "host_close",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "highlight",
+          "target": "bouncer",
+          "at": "verify"
+        }
+      ],
+      "caption_emphasis": [
+        "never",
+        "always",
+        "verify"
+      ]
+    }
+  ]
+}

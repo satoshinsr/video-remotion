@@ -1,0 +1,423 @@
+{
+  "title": "Session Hijacking: Logged In Without a Password",
+  "slug": "session-hijacking",
+  "premise": "Milo uses a passkey but someone still posted from his account. Ada explains login tokens, infostealers and session hijacking.",
+  "target_seconds": 55,
+  "depth": "plain",
+  "composition": "CharacterSkit",
+  "cast": {
+    "host": {
+      "name": "Ada",
+      "role": "safe",
+      "shape": "person",
+      "voice_id": "af_heart",
+      "speed": 1.05
+    },
+    "learner": {
+      "name": "Milo",
+      "role": "data",
+      "shape": "person",
+      "voice_id": "am_puck",
+      "speed": 1.08,
+      "clips": {
+        "neutral": "confused",
+        "surprised": "confused",
+        "deadpan": "confused",
+        "pointing": "thumbs-up",
+        "blush": "thumbs-up"
+      }
+    }
+  },
+  "stage": {
+    "backdrop": "skit/bg-room.jpeg",
+    "board_rect": [
+      370,
+      1065,
+      1130,
+      1640
+    ]
+  },
+  "glossary": {
+    "new": [
+      {
+        "term": "session hijacking",
+        "short_def": "reusing a stolen login token to skip sign-in"
+      },
+      {
+        "term": "infostealer",
+        "short_def": "malware that copies saved logins"
+      }
+    ],
+    "reused": [
+      "passkey",
+      "login token"
+    ]
+  },
+  "board": {
+    "title": "SESSION HIJACK",
+    "nodes": [
+      {
+        "id": "you",
+        "label": "YOU",
+        "icon": "agent",
+        "x": 0.15,
+        "y": 0.2,
+        "role": "safe"
+      },
+      {
+        "id": "login",
+        "label": "PASSKEY",
+        "icon": "passkeyBio",
+        "x": 0.5,
+        "y": 0.2,
+        "role": "safe"
+      },
+      {
+        "id": "token",
+        "label": "TOKEN",
+        "icon": "wristband",
+        "x": 0.85,
+        "y": 0.2,
+        "role": "data"
+      },
+      {
+        "id": "app",
+        "label": "FREE APP",
+        "icon": "lockShattered",
+        "x": 0.15,
+        "y": 0.8,
+        "role": "attack"
+      },
+      {
+        "id": "attacker",
+        "label": "ATTACKER",
+        "icon": "attacker",
+        "x": 0.5,
+        "y": 0.8,
+        "role": "attack"
+      },
+      {
+        "id": "acct",
+        "label": "ACCOUNT",
+        "icon": "bankVault",
+        "x": 0.85,
+        "y": 0.8,
+        "role": "data"
+      }
+    ],
+    "arrows": [
+      {
+        "id": "you_login",
+        "from": "you",
+        "to": "login",
+        "label": "sign in",
+        "role": "safe"
+      },
+      {
+        "id": "login_token",
+        "from": "login",
+        "to": "token",
+        "label": "issued",
+        "role": "safe"
+      },
+      {
+        "id": "app_atk",
+        "from": "app",
+        "to": "attacker",
+        "label": "copied",
+        "role": "attack"
+      },
+      {
+        "id": "atk_acct",
+        "from": "attacker",
+        "to": "acct",
+        "label": "no login",
+        "role": "attack"
+      }
+    ],
+    "legend": [
+      {
+        "id": "lg_token",
+        "left": "login token",
+        "right": "proof you signed in",
+        "role": "data"
+      },
+      {
+        "id": "lg_steal",
+        "left": "infostealer",
+        "right": "copies saved logins",
+        "role": "attack"
+      },
+      {
+        "id": "lg_hijack",
+        "left": "hijack",
+        "right": "reuse a live token",
+        "role": "attack"
+      },
+      {
+        "id": "lg_out",
+        "left": "sign out all",
+        "right": "every token dies",
+        "role": "safe"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "I switched to a passkey. Nothing to type, nothing to steal. Someone still posted from my account.",
+      "pause_after_ms": 250,
+      "camera": "wide_board",
+      "expression": "surprised",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "login",
+          "at": 0.0
+        },
+        {
+          "type": "reveal",
+          "target": "acct",
+          "at": "account"
+        }
+      ],
+      "caption_emphasis": [
+        "still"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "They didn't log in. They skipped that part.",
+      "pause_after_ms": 400,
+      "camera": "host_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "skipped"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "You can skip logging in? Since when?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "skip"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Your passkey proves it's you once. Then the site hands your browser a login token, proof you already signed in.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "you",
+          "at": 0.02
+        },
+        {
+          "type": "arrow",
+          "target": "you_login",
+          "at": "once"
+        },
+        {
+          "type": "reveal",
+          "target": "token",
+          "at": "token"
+        },
+        {
+          "type": "arrow",
+          "target": "login_token",
+          "at": "proof"
+        }
+      ],
+      "caption_emphasis": [
+        "login",
+        "token"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Whoever holds that token is you. Copying it is called session hijacking.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "attacker",
+          "at": "Whoever"
+        },
+        {
+          "type": "arrow",
+          "target": "atk_acct",
+          "at": "hijacking"
+        }
+      ],
+      "caption_emphasis": [
+        "session",
+        "hijacking"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Copy it from where? My laptop's in my bag.",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "bag"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Did you install a free version of some paid app recently?",
+      "pause_after_ms": 300,
+      "camera": "host_close",
+      "expression": "neutral",
+      "board_action": null,
+      "caption_emphasis": [
+        "free"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Define recently.",
+      "pause_after_ms": 700,
+      "camera": "reaction",
+      "expression": "blush",
+      "board_action": null,
+      "caption_emphasis": [
+        "recently"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "That free app came with an infostealer. It grabs saved tokens from your browser and ships them out.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "app",
+          "at": "free"
+        },
+        {
+          "type": "highlight",
+          "target": "app",
+          "at": "infostealer"
+        },
+        {
+          "type": "arrow",
+          "target": "app_atk",
+          "at": "ships"
+        }
+      ],
+      "caption_emphasis": [
+        "infostealer"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "So my passkey was perfect, and I handed over the receipt.",
+      "pause_after_ms": 300,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "receipt"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Pretty much. Good news: tokens die when you sign out everywhere.",
+      "pause_after_ms": 300,
+      "camera": "host_close",
+      "expression": "pointing",
+      "board_action": null,
+      "caption_emphasis": [
+        "everywhere"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Most sites have a sign out of all devices button. It kills every copied token at once.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "neutral",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "lg_token",
+          "at": 0.02
+        },
+        {
+          "type": "reveal",
+          "target": "lg_steal",
+          "at": "sites"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_hijack",
+          "at": "button"
+        },
+        {
+          "type": "strike",
+          "target": "token",
+          "at": "kills"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_out",
+          "at": "once"
+        }
+      ],
+      "caption_emphasis": [
+        "all",
+        "devices"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Pressing it. Uninstalling the free app too.",
+      "pause_after_ms": 300,
+      "camera": "learner_close",
+      "expression": "blush",
+      "board_action": null,
+      "caption_emphasis": [
+        "Uninstalling"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Habit for today: if your account acts weird, hit sign out everywhere before you change anything else.",
+      "pause_after_ms": 0,
+      "camera": "host_close",
+      "expression": "pointing",
+      "board_action": null,
+      "caption_emphasis": [
+        "everywhere"
+      ]
+    }
+  ]
+}

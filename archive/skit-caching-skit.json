@@ -1,0 +1,422 @@
+{
+  "title": "Caching: Why I Saw a Stranger's Account",
+  "slug": "caching",
+  "premise": "Milo opens a shop app and sees someone else's name and address. Ada explains caches, CDNs and how a private page gets copied by mistake.",
+  "target_seconds": 55,
+  "depth": "plain",
+  "composition": "CharacterSkit",
+  "cast": {
+    "host": {
+      "name": "Ada",
+      "role": "safe",
+      "shape": "person",
+      "voice_id": "af_heart",
+      "speed": 1.05
+    },
+    "learner": {
+      "name": "Milo",
+      "role": "data",
+      "shape": "person",
+      "voice_id": "am_puck",
+      "speed": 1.08,
+      "clips": {
+        "neutral": "confused",
+        "surprised": "confused",
+        "deadpan": "confused",
+        "pointing": "thumbs-up",
+        "blush": "thumbs-up"
+      }
+    }
+  },
+  "stage": {
+    "backdrop": "skit/bg-room.jpeg",
+    "board_rect": [
+      370,
+      1065,
+      1130,
+      1640
+    ]
+  },
+  "glossary": {
+    "new": [
+      {
+        "term": "cache",
+        "short_def": "saved copy of a page, kept for speed"
+      },
+      {
+        "term": "CDN",
+        "short_def": "copy servers spread out near users"
+      }
+    ],
+    "reused": [
+      "login token"
+    ]
+  },
+  "board": {
+    "title": "CACHE",
+    "nodes": [
+      {
+        "id": "a",
+        "label": "SHOPPER A",
+        "icon": "agent",
+        "x": 0.15,
+        "y": 0.2,
+        "role": "neutral"
+      },
+      {
+        "id": "cdn",
+        "label": "CDN",
+        "icon": "cloudServer",
+        "x": 0.5,
+        "y": 0.2,
+        "role": "neutral"
+      },
+      {
+        "id": "shop",
+        "label": "SHOP",
+        "icon": "bankVault",
+        "x": 0.85,
+        "y": 0.2,
+        "role": "data"
+      },
+      {
+        "id": "copy",
+        "label": "COPY",
+        "icon": "browserScan",
+        "x": 0.15,
+        "y": 0.8,
+        "role": "attack"
+      },
+      {
+        "id": "you",
+        "label": "YOU",
+        "icon": "agent",
+        "x": 0.5,
+        "y": 0.8,
+        "role": "safe"
+      },
+      {
+        "id": "private",
+        "label": "PRIVATE",
+        "icon": "shieldLock",
+        "x": 0.85,
+        "y": 0.8,
+        "role": "safe"
+      }
+    ],
+    "arrows": [
+      {
+        "id": "a_cdn",
+        "from": "a",
+        "to": "cdn",
+        "label": "account page",
+        "role": "neutral"
+      },
+      {
+        "id": "cdn_copy",
+        "from": "cdn",
+        "to": "copy",
+        "label": "saved",
+        "role": "attack"
+      },
+      {
+        "id": "copy_you",
+        "from": "copy",
+        "to": "you",
+        "label": "served",
+        "role": "attack"
+      },
+      {
+        "id": "priv_shop",
+        "from": "private",
+        "to": "shop",
+        "label": "do not store",
+        "role": "safe"
+      }
+    ],
+    "legend": [
+      {
+        "id": "lg_cache",
+        "left": "cache",
+        "right": "saved copy for speed",
+        "role": "neutral"
+      },
+      {
+        "id": "lg_cdn",
+        "left": "cdn",
+        "right": "copies near you",
+        "role": "neutral"
+      },
+      {
+        "id": "lg_priv",
+        "left": "private page",
+        "right": "never copied",
+        "role": "safe"
+      },
+      {
+        "id": "lg_token",
+        "left": "login token",
+        "right": "proof you signed in",
+        "role": "data"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "The shop app showed me someone else's name and address. Did I get hacked?",
+      "pause_after_ms": 250,
+      "camera": "wide_board",
+      "expression": "surprised",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "you",
+          "at": 0.0
+        },
+        {
+          "type": "reveal",
+          "target": "copy",
+          "at": "someone"
+        }
+      ],
+      "caption_emphasis": [
+        "someone",
+        "else's"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Nope. You got served their leftovers.",
+      "pause_after_ms": 500,
+      "camera": "host_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "leftovers"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Leftovers. Of a web page.",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "page"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Sites keep a cache, a saved copy of a page, so it loads fast for the next person.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "shop",
+          "at": "Sites"
+        },
+        {
+          "type": "reveal",
+          "target": "cdn",
+          "at": "copy"
+        }
+      ],
+      "caption_emphasis": [
+        "cache"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Big shops use a CDN, copy servers spread out near you. Great for photos and prices.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "highlight",
+          "target": "cdn",
+          "at": "CDN"
+        }
+      ],
+      "caption_emphasis": [
+        "CDN"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "And terrible for my home address?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "terrible"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "One wrong setting on a private page, and the copy saves shopper A's account. Then hands it to you.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "a",
+          "at": "shopper"
+        },
+        {
+          "type": "arrow",
+          "target": "a_cdn",
+          "at": "saves"
+        },
+        {
+          "type": "arrow",
+          "target": "cdn_copy",
+          "at": "account"
+        },
+        {
+          "type": "arrow",
+          "target": "copy_you",
+          "at": "hands"
+        }
+      ],
+      "caption_emphasis": [
+        "wrong",
+        "setting"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "So the speed feature mailed me a stranger's address.",
+      "pause_after_ms": 600,
+      "camera": "reaction",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "stranger's"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Faster than the post, honestly.",
+      "pause_after_ms": 500,
+      "camera": "host_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "Faster"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Could someone grab my sign in that way too?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "sign"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "If the page carries your login token, the proof you signed in, yes. So private pages get a do not store rule.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "private",
+          "at": "private"
+        },
+        {
+          "type": "arrow",
+          "target": "priv_shop",
+          "at": "store"
+        },
+        {
+          "type": "strike",
+          "target": "copy",
+          "at": "rule"
+        }
+      ],
+      "caption_emphasis": [
+        "store"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Fixing it is the shop's job. Your job is spotting it.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "neutral",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "lg_cache",
+          "at": 0.02
+        },
+        {
+          "type": "reveal",
+          "target": "lg_cdn",
+          "at": "shop's"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_priv",
+          "at": "job"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_token",
+          "at": "spotting"
+        }
+      ],
+      "caption_emphasis": [
+        "spotting"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "So I just close it and pretend I saw nothing?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "blush",
+      "board_action": null,
+      "caption_emphasis": [
+        "nothing"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Habit for today: if an app shows someone else's details, log out and report it. Don't click around.",
+      "pause_after_ms": 0,
+      "camera": "host_close",
+      "expression": "pointing",
+      "board_action": null,
+      "caption_emphasis": [
+        "report"
+      ]
+    }
+  ]
+}

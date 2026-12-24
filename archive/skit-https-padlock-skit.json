@@ -1,0 +1,418 @@
+{
+  "title": "HTTPS: The Padlock Isn't a Badge",
+  "slug": "https-padlock",
+  "premise": "Milo trusted a login page because it had the padlock. Ada explains what HTTPS and certificates prove, and what they don't.",
+  "target_seconds": 55,
+  "depth": "plain",
+  "composition": "CharacterSkit",
+  "cast": {
+    "host": {
+      "name": "Ada",
+      "role": "safe",
+      "shape": "person",
+      "voice_id": "af_heart",
+      "speed": 1.05
+    },
+    "learner": {
+      "name": "Milo",
+      "role": "data",
+      "shape": "person",
+      "voice_id": "am_puck",
+      "speed": 1.08,
+      "clips": {
+        "neutral": "confused",
+        "surprised": "confused",
+        "deadpan": "confused",
+        "pointing": "thumbs-up",
+        "blush": "thumbs-up"
+      }
+    }
+  },
+  "stage": {
+    "backdrop": "skit/bg-room.jpeg",
+    "board_rect": [
+      370,
+      1065,
+      1130,
+      1640
+    ]
+  },
+  "glossary": {
+    "new": [
+      {
+        "term": "HTTPS",
+        "short_def": "sealed connection between you and a site"
+      },
+      {
+        "term": "certificate",
+        "short_def": "a site's ID card for its web address"
+      }
+    ],
+    "reused": [
+      "lookalike domain"
+    ]
+  },
+  "board": {
+    "title": "HTTPS",
+    "nodes": [
+      {
+        "id": "you",
+        "label": "YOU",
+        "icon": "agent",
+        "x": 0.15,
+        "y": 0.2,
+        "role": "safe"
+      },
+      {
+        "id": "lock",
+        "label": "HTTPS",
+        "icon": "shieldLock",
+        "x": 0.5,
+        "y": 0.2,
+        "role": "safe"
+      },
+      {
+        "id": "real",
+        "label": "REAL SITE",
+        "icon": "bankVault",
+        "x": 0.85,
+        "y": 0.2,
+        "role": "data"
+      },
+      {
+        "id": "snoop",
+        "label": "SNOOPER",
+        "icon": "attacker",
+        "x": 0.15,
+        "y": 0.8,
+        "role": "attack"
+      },
+      {
+        "id": "fake",
+        "label": "LOOKALIKE",
+        "icon": "phishingLogin",
+        "x": 0.5,
+        "y": 0.8,
+        "role": "attack"
+      },
+      {
+        "id": "cert",
+        "label": "CERT",
+        "icon": "browserScan",
+        "x": 0.85,
+        "y": 0.8,
+        "role": "neutral"
+      }
+    ],
+    "arrows": [
+      {
+        "id": "you_lock",
+        "from": "you",
+        "to": "lock",
+        "label": "sealed",
+        "role": "safe"
+      },
+      {
+        "id": "lock_real",
+        "from": "lock",
+        "to": "real",
+        "label": "only them",
+        "role": "safe"
+      },
+      {
+        "id": "snoop_lock",
+        "from": "snoop",
+        "to": "lock",
+        "label": "sees noise",
+        "role": "attack"
+      },
+      {
+        "id": "fake_cert",
+        "from": "fake",
+        "to": "cert",
+        "label": "free cert",
+        "role": "attack"
+      }
+    ],
+    "legend": [
+      {
+        "id": "lg_https",
+        "left": "https",
+        "right": "sealed line",
+        "role": "safe"
+      },
+      {
+        "id": "lg_cert",
+        "left": "certificate",
+        "right": "ID for a name",
+        "role": "neutral"
+      },
+      {
+        "id": "lg_lock",
+        "left": "padlock",
+        "right": "private, not honest",
+        "role": "attack"
+      },
+      {
+        "id": "lg_name",
+        "left": "address bar",
+        "right": "check first",
+        "role": "data"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "It had the padlock. The padlock means the site is safe, right?",
+      "pause_after_ms": 250,
+      "camera": "wide_board",
+      "expression": "surprised",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "lock",
+          "at": 0.0
+        },
+        {
+          "type": "reveal",
+          "target": "fake",
+          "at": "site"
+        }
+      ],
+      "caption_emphasis": [
+        "padlock"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "The padlock means the conversation is private. Not that the other person is nice.",
+      "pause_after_ms": 300,
+      "camera": "host_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "private"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Private from who, exactly?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "who"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "From everyone in between. HTTPS seals what you send, so the cafe wifi only sees noise.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "you",
+          "at": 0.02
+        },
+        {
+          "type": "reveal",
+          "target": "snoop",
+          "at": "everyone"
+        },
+        {
+          "type": "arrow",
+          "target": "you_lock",
+          "at": "seals"
+        },
+        {
+          "type": "arrow",
+          "target": "snoop_lock",
+          "at": "noise"
+        }
+      ],
+      "caption_emphasis": [
+        "HTTPS",
+        "noise"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Great. So the padlock protects me.",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "protects"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "It protects the line. To get one, a site shows a certificate, a kind of ID for its name.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "real",
+          "at": "line"
+        },
+        {
+          "type": "arrow",
+          "target": "lock_real",
+          "at": "site"
+        },
+        {
+          "type": "reveal",
+          "target": "cert",
+          "at": "certificate"
+        }
+      ],
+      "caption_emphasis": [
+        "certificate"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "And scammers can't get an ID. Obviously.",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "Obviously"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "They get them free, in about a minute.",
+      "pause_after_ms": 600,
+      "camera": "reaction",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "free"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Remember the lookalike domain, the address one letter off? It gets a real certificate for its fake name.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "highlight",
+          "target": "fake",
+          "at": "lookalike"
+        },
+        {
+          "type": "arrow",
+          "target": "fake_cert",
+          "at": "certificate"
+        }
+      ],
+      "caption_emphasis": [
+        "fake",
+        "name"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "So the padlock just means I'm having a very private chat with a crook.",
+      "pause_after_ms": 300,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "crook"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Perfectly sealed, yes.",
+      "pause_after_ms": 600,
+      "camera": "reaction",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "sealed"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "So check the name in the address bar first. The padlock comes second.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "neutral",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "lg_https",
+          "at": 0.02
+        },
+        {
+          "type": "reveal",
+          "target": "lg_cert",
+          "at": "name"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_lock",
+          "at": "padlock"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_name",
+          "at": "second"
+        }
+      ],
+      "caption_emphasis": [
+        "name",
+        "first"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Name first, padlock second. Got it.",
+      "pause_after_ms": 300,
+      "camera": "learner_close",
+      "expression": "blush",
+      "board_action": null,
+      "caption_emphasis": [
+        "Name"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Habit for today: before typing a password, read the address bar out loud.",
+      "pause_after_ms": 0,
+      "camera": "host_close",
+      "expression": "pointing",
+      "board_action": null,
+      "caption_emphasis": [
+        "out",
+        "loud"
+      ]
+    }
+  ]
+}

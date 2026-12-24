@@ -1,0 +1,422 @@
+{
+  "title": "Passkeys: Why the Code Got Stolen",
+  "slug": "mfa-passkeys",
+  "premise": "Milo had texted codes on and still lost his account to a fake login page. Ada explains MFA relay phishing and why passkeys stop it.",
+  "target_seconds": 55,
+  "depth": "plain",
+  "composition": "CharacterSkit",
+  "cast": {
+    "host": {
+      "name": "Ada",
+      "role": "safe",
+      "shape": "person",
+      "voice_id": "af_heart",
+      "speed": 1.05
+    },
+    "learner": {
+      "name": "Milo",
+      "role": "data",
+      "shape": "person",
+      "voice_id": "am_puck",
+      "speed": 1.08,
+      "clips": {
+        "neutral": "confused",
+        "surprised": "confused",
+        "deadpan": "confused",
+        "pointing": "thumbs-up",
+        "blush": "thumbs-up"
+      }
+    }
+  },
+  "stage": {
+    "backdrop": "skit/bg-room.jpeg",
+    "board_rect": [
+      370,
+      1065,
+      1130,
+      1640
+    ]
+  },
+  "glossary": {
+    "new": [
+      {
+        "term": "MFA",
+        "short_def": "a second check after your password"
+      },
+      {
+        "term": "passkey",
+        "short_def": "sign-in locked to the real site, nothing to type"
+      }
+    ],
+    "reused": [
+      "lookalike domain"
+    ]
+  },
+  "board": {
+    "title": "MFA VS PASSKEY",
+    "nodes": [
+      {
+        "id": "you",
+        "label": "YOU",
+        "icon": "agent",
+        "x": 0.15,
+        "y": 0.2,
+        "role": "safe"
+      },
+      {
+        "id": "fake",
+        "label": "FAKE PAGE",
+        "icon": "phishingLogin",
+        "x": 0.5,
+        "y": 0.2,
+        "role": "attack"
+      },
+      {
+        "id": "bank",
+        "label": "ACCOUNT",
+        "icon": "bankVault",
+        "x": 0.85,
+        "y": 0.2,
+        "role": "data"
+      },
+      {
+        "id": "code",
+        "label": "CODE",
+        "icon": "emailOtp",
+        "x": 0.15,
+        "y": 0.8,
+        "role": "neutral"
+      },
+      {
+        "id": "attacker",
+        "label": "ATTACKER",
+        "icon": "attacker",
+        "x": 0.5,
+        "y": 0.8,
+        "role": "attack"
+      },
+      {
+        "id": "passkey",
+        "label": "PASSKEY",
+        "icon": "passkeyBio",
+        "x": 0.85,
+        "y": 0.8,
+        "role": "safe"
+      }
+    ],
+    "arrows": [
+      {
+        "id": "you_fake",
+        "from": "you",
+        "to": "fake",
+        "label": "code",
+        "role": "attack"
+      },
+      {
+        "id": "fake_bank",
+        "from": "fake",
+        "to": "bank",
+        "label": "relayed",
+        "role": "attack"
+      },
+      {
+        "id": "atk_fake",
+        "from": "attacker",
+        "to": "fake",
+        "label": "runs it",
+        "role": "attack"
+      },
+      {
+        "id": "pk_bank",
+        "from": "passkey",
+        "to": "bank",
+        "label": "real site only",
+        "role": "safe"
+      }
+    ],
+    "legend": [
+      {
+        "id": "lg_mfa",
+        "left": "mfa",
+        "right": "password + second check",
+        "role": "neutral"
+      },
+      {
+        "id": "lg_code",
+        "left": "code",
+        "right": "can be retyped",
+        "role": "attack"
+      },
+      {
+        "id": "lg_pk",
+        "left": "passkey",
+        "right": "locked to the real site",
+        "role": "safe"
+      },
+      {
+        "id": "lg_look",
+        "left": "lookalike",
+        "right": "one letter off",
+        "role": "attack"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "I had the texted code turned on. They still got into my account. How?",
+      "pause_after_ms": 250,
+      "camera": "wide_board",
+      "expression": "surprised",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "code",
+          "at": 0.0
+        },
+        {
+          "type": "reveal",
+          "target": "bank",
+          "at": "account"
+        }
+      ],
+      "caption_emphasis": [
+        "still"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Because you typed the code into their page. Politely.",
+      "pause_after_ms": 500,
+      "camera": "host_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "Politely"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "It looked exactly like the real login.",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "exactly"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "That code is MFA, a second check after your password. But a code is just text. Anyone can retype it.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "you",
+          "at": 0.02
+        },
+        {
+          "type": "highlight",
+          "target": "code",
+          "at": "MFA"
+        },
+        {
+          "type": "reveal",
+          "target": "fake",
+          "at": "text"
+        }
+      ],
+      "caption_emphasis": [
+        "MFA",
+        "retype"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "The lookalike domain, one letter off the real address, passes your code to the real site in seconds.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "attacker",
+          "at": "lookalike"
+        },
+        {
+          "type": "arrow",
+          "target": "atk_fake",
+          "at": "letter"
+        },
+        {
+          "type": "arrow",
+          "target": "you_fake",
+          "at": "passes"
+        },
+        {
+          "type": "arrow",
+          "target": "fake_bank",
+          "at": "seconds"
+        }
+      ],
+      "caption_emphasis": [
+        "seconds"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "In seconds? While I'm still staring at the loading spinner?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "spinner"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "They're very efficient.",
+      "pause_after_ms": 600,
+      "camera": "reaction",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "efficient"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "So MFA is useless. Cool. Love that.",
+      "pause_after_ms": 300,
+      "camera": "learner_close",
+      "expression": "deadpan",
+      "board_action": null,
+      "caption_emphasis": [
+        "useless"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Not useless. Just retypable. A passkey isn't. Your phone only signs in to the exact site it was made for.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "pointing",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "passkey",
+          "at": "passkey"
+        },
+        {
+          "type": "arrow",
+          "target": "pk_bank",
+          "at": "exact"
+        },
+        {
+          "type": "strike",
+          "target": "fake",
+          "at": "made"
+        }
+      ],
+      "caption_emphasis": [
+        "passkey",
+        "exact"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "So on the fake page, it just does nothing?",
+      "pause_after_ms": 250,
+      "camera": "learner_close",
+      "expression": "surprised",
+      "board_action": null,
+      "caption_emphasis": [
+        "nothing"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Nothing to type, nothing to steal. The fake page gets a shrug.",
+      "pause_after_ms": 300,
+      "camera": "host_close",
+      "expression": "neutral",
+      "board_action": null,
+      "caption_emphasis": [
+        "shrug"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Most big sites offer passkeys now, right in the security settings.",
+      "pause_after_ms": 300,
+      "camera": "wide_board",
+      "expression": "neutral",
+      "board_action": [
+        {
+          "type": "reveal",
+          "target": "lg_mfa",
+          "at": 0.02
+        },
+        {
+          "type": "reveal",
+          "target": "lg_code",
+          "at": "sites"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_pk",
+          "at": "passkeys"
+        },
+        {
+          "type": "reveal",
+          "target": "lg_look",
+          "at": "settings"
+        }
+      ],
+      "caption_emphasis": [
+        "settings"
+      ]
+    },
+    {
+      "speaker": "learner",
+      "voice_id": "am_puck",
+      "line": "Fine. Setting one up before I lose anything else.",
+      "pause_after_ms": 300,
+      "camera": "learner_close",
+      "expression": "blush",
+      "board_action": null,
+      "caption_emphasis": [
+        "before"
+      ]
+    },
+    {
+      "speaker": "host",
+      "voice_id": "af_heart",
+      "line": "Habit for today: turn on a passkey for your email first. It can reset everything else.",
+      "pause_after_ms": 0,
+      "camera": "host_close",
+      "expression": "pointing",
+      "board_action": null,
+      "caption_emphasis": [
+        "email",
+        "first"
+      ]
+    }
+  ]
+}

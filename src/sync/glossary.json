@@ -1,0 +1,117 @@
+[
+  {
+    "term": "zero trust",
+    "short_def": "check every request, trust nobody by default",
+    "introduced_in": "zero-trust"
+  },
+  {
+    "term": "login token",
+    "short_def": "proof you already signed in",
+    "introduced_in": "zero-trust"
+  },
+  {
+    "term": "VPN",
+    "short_def": "encrypted tunnel into the company network",
+    "introduced_in": "zero-trust"
+  },
+  {
+    "term": "DNS",
+    "short_def": "the internet's phone book: names to addresses",
+    "introduced_in": "dns"
+  },
+  {
+    "term": "lookalike domain",
+    "short_def": "web address one letter off a real one",
+    "introduced_in": "dns"
+  },
+  {
+    "term": "HTTPS",
+    "short_def": "sealed connection between you and a site",
+    "introduced_in": "https-padlock"
+  },
+  {
+    "term": "certificate",
+    "short_def": "a site's ID card for its web address",
+    "introduced_in": "https-padlock"
+  },
+  {
+    "term": "MFA",
+    "short_def": "a second check after your password",
+    "introduced_in": "mfa-passkeys"
+  },
+  {
+    "term": "passkey",
+    "short_def": "sign-in locked to the real site, nothing to type",
+    "introduced_in": "mfa-passkeys"
+  },
+  {
+    "term": "session hijacking",
+    "short_def": "reusing a stolen login token to skip sign-in",
+    "introduced_in": "session-hijacking"
+  },
+  {
+    "term": "infostealer",
+    "short_def": "malware that copies saved logins",
+    "introduced_in": "session-hijacking"
+  },
+  {
+    "term": "admin rights",
+    "short_def": "power to change anything on a machine",
+    "introduced_in": "least-privilege"
+  },
+  {
+    "term": "least privilege",
+    "short_def": "only the access a job needs",
+    "introduced_in": "least-privilege"
+  },
+  {
+    "term": "rate limit",
+    "short_def": "cap on tries per minute",
+    "introduced_in": "rate-limiting"
+  },
+  {
+    "term": "credential stuffing",
+    "short_def": "trying leaked passwords on other sites",
+    "introduced_in": "rate-limiting"
+  },
+  {
+    "term": "cache",
+    "short_def": "saved copy of a page, kept for speed",
+    "introduced_in": "caching"
+  },
+  {
+    "term": "CDN",
+    "short_def": "copy servers spread out near users",
+    "introduced_in": "caching"
+  },
+  {
+    "term": "dependency",
+    "short_def": "someone else's code your app borrows",
+    "introduced_in": "supply-chain-attack"
+  },
+  {
+    "term": "supply-chain attack",
+    "short_def": "hacking a supplier to reach its customers",
+    "introduced_in": "supply-chain-attack"
+  },
+  {
+    "term": "AI agent",
+    "short_def": "AI that takes actions, not just answers",
+    "introduced_in": "prompt-injection"
+  },
+  {
+    "term": "prompt injection",
+    "short_def": "orders hidden in text an AI reads",
+    "introduced_in": "prompt-injection"
+  },
+  {
+    "term": "RAG",
+    "short_def": "AI looks up your documents, then answers from them",
+    "introduced_in": "rag-poisoning"
+  },
+  {
+    "term": "data poisoning",
+    "short_def": "planting false facts where an AI looks",
+    "introduced_in": "rag-poisoning"
+  }
+]
